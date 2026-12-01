@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview Ridge Relay and copy the HTML to put today's route puzzle or a specific UTC board on your website.">
+  <meta name="theme-color" content="#212b25">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/">
+  <title>Embed Ridge Relay · Daily Route Puzzle</title>
+  <link rel="stylesheet" href="./embed.css">
+  <script type="module" src="./embed.mjs"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="frame bar-inner">
+      <a class="brand" href="../">Ridge Relay</a>
+      <a href="../">Play the full game</a>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="intro">
+      <h1>Embed Ridge Relay</h1>
+      <p>Put a playable six-column route puzzle on your website.</p>
+    </div>
+
+    <div class="workbench" id="embed-workbench" hidden>
+      <section class="config panel" aria-labelledby="config-title">
+        <h2 id="config-title">Choose a puzzle</h2>
+        <fieldset class="choices">
+          <legend>Puzzle shown in the frame</legend>
+          <label class="mode">
+            <input type="radio" name="puzzle-mode" value="daily" checked>
+            <span><strong>Daily puzzle</strong><small>Changes at midnight UTC.</small></span>
+          </label>
+          <label class="mode">
+            <input type="radio" name="puzzle-mode" value="pinned">
+            <span><strong>Specific date</strong><small>Always opens the chosen board.</small></span>
+          </label>
+        </fieldset>
+        <div class="date-field" id="date-field" hidden>
+          <label for="puzzle-date">Puzzle date (UTC)</label>
+          <input id="puzzle-date" type="date" min="0001-01-01" aria-describedby="date-error" disabled>
+          <p id="date-error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="snippet">
+          <label for="embed-code">HTML snippet</label>
+          <textarea id="embed-code" rows="8" readonly spellcheck="false"></textarea>
+          <button id="copy-code" type="button" disabled>Copy HTML</button>
+          <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="help">Paste the snippet where your site accepts HTML. Use the puzzle link for a text-only page.</p>
+      </section>
+
+      <section class="preview panel" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <h2 id="preview-title">Playable preview</h2>
+          <a id="open-puzzle" href="../" target="_blank" rel="noopener noreferrer">Open this puzzle <span aria-hidden="true">↗</span></a>
+        </div>
+        <iframe id="puzzle-preview" title="Ridge Relay puzzle preview" width="700" height="760" referrerpolicy="no-referrer"></iframe>
+        <p id="preview-empty" class="help" hidden>Choose a valid date to see the preview.</p>
+      </section>
+    </div>
+    <noscript><p>Enable JavaScript to configure the embed or <a href="../">play Ridge Relay</a>.</p></noscript>
+  </main>
+</body>
+</html>

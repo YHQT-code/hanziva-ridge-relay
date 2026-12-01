@@ -16,6 +16,10 @@ Completed days and the streak stay in the current browser. A daily solve adds th
 
 Ridge Relay runs in the browser and uses no game server or accounts. The release page provides a single HTML file that can be opened offline.
 
+## Embed the puzzle on your site
+
+Use the embed builder to preview the compact board and copy an iframe snippet. Show the current UTC puzzle or keep your article linked to a specific published day. Your site must support HTML iframes. [Ridge Relay embed builder](https://yhqt-code.github.io/hanziva-ridge-relay/embed/)
+
 ## Run from source
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory, then open `http://127.0.0.1:8000/`. No package installation is required.
