@@ -17,6 +17,10 @@ Completed days and the streak stay in the current browser. A daily solve adds th
 
 Ridge Relay runs in the browser and uses no game server or accounts. The release page provides a single HTML file that can be opened offline.
 
+## Install the browser game
+
+Open the hosted game once while connected. In a browser that supports web app installation, choose **Install** or **Add to Home Screen** in the browser menu. After the browser has cached the game, it can open today’s board, an older date, or practice mode offline. The standalone HTML download can be opened offline on its first launch. [Open Ridge Relay](https://yhqt-code.github.io/hanziva-ridge-relay/)
+
 ## Embed the puzzle on your site
 
 Use the embed builder to preview the compact board and copy an iframe snippet. Show the current UTC puzzle or keep your article linked to a specific published day. Your site must support HTML iframes. [Ridge Relay embed builder](https://yhqt-code.github.io/hanziva-ridge-relay/embed/)
@@ -33,6 +37,8 @@ node scripts/package.mjs
 ```
 
 The packaging command writes `dist/ridge-relay.html` with the CSS and JavaScript embedded. The daily generator is deterministic and validates uniqueness with a bounded route search. The same date should open the same board after release.
+
+When changing the web app HTML or any asset listed in `sw.js`, bump that file’s cache version so offline browsers can switch to a coherent new copy.
 
 [Try the keyboard reproduction task](https://yhqt-code.github.io/hanziva-labs/contribute/#ridge-relay) · [Report a reproducible problem](https://github.com/YHQT-code/hanziva-ridge-relay/issues/new?template=repro.yml)
 

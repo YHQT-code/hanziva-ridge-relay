@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "name": "HANZIVA Ridge Relay",
+  "short_name": "Ridge Relay",
+  "description": "A daily route puzzle across a six-column mountain ridge.",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#232d27",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -27,7 +27,14 @@ const withEngine = replaceOne(app, /(['"])\.\/puzzle\.mjs\1/g, () => asModuleUrl
 const withCard = replaceOne(withEngine, /(['"])\.\/card\.mjs\1/g, () => asModuleUrl(card));
 const inlinedApp = replaceOne(withCard, /(['"])\.\/locale\.mjs\1/g, () => asModuleUrl(locale));
 const safeScript = inlinedApp.replace(/<\/script/gi, '<\\/script');
-const withStyle = replaceOne(markup, /<link\b[^>]*\bhref=['"](?:\.\/)?styles\.css['"][^>]*>/gi,
+const webInstallTags = [
+  /^  <link rel="manifest" href="\.\/manifest\.webmanifest">\r?\n/gm,
+  /^  <link rel="apple-touch-icon" href="\.\/assets\/icon-192\.png">\r?\n/gm,
+  /^  <link rel="icon" type="image\/png" href="\.\/assets\/icon-192\.png">\r?\n/gm,
+  /^  <script defer src="\.\/pwa\.js"><\/script>\r?\n/gm,
+];
+const portableMarkup = webInstallTags.reduce((source, tag) => replaceOne(source, tag, ''), markup);
+const withStyle = replaceOne(portableMarkup, /<link\b[^>]*\bhref=['"](?:\.\/)?styles\.css['"][^>]*>/gi,
   () => `<style>\n${css}\n</style>`);
 const html = replaceOne(withStyle, /<script\b[^>]*\bsrc=['"](?:\.\/)?src\/app\.mjs['"][^>]*>\s*<\/script>/gi,
   () => `<script type="module">\n${safeScript}\n</script>`);
