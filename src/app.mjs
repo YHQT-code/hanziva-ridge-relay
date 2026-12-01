@@ -1,7 +1,10 @@
 import { SIZE, checkRoute, createPuzzle, dayKey, parsePuzzleId } from './puzzle.mjs';
+import { createResultCard } from './card.mjs';
 
 const rowNames = 'ABCDEF';
 const publicPuzzle = 'https://yhqt-code.github.io/hanziva-ridge-relay/';
+const completionPrefix = 'ridge-relay:v1:completed:';
+const archiveDays = 14;
 const dateLabel = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
@@ -23,8 +26,29 @@ function element(tag, classes, text) {
   return node;
 }
 
-function storageKey() {
-  return `ridge-relay:v1:${puzzle.id}`;
+function progressKey(id) {
+  return `ridge-relay:v1:${id}`;
+}
+
+function markCompleted(id) {
+  if (id === 'practice') return;
+  try {
+    localStorage.setItem(completionPrefix + id, '1');
+  } catch {
+    // Completion history is optional when browser storage is unavailable.
+  }
+}
+
+function wasCompleted(id) {
+  if (puzzle.id === id && solved) return true;
+  try {
+    if (localStorage.getItem(completionPrefix + id) === '1') return true;
+    const saved = JSON.parse(localStorage.getItem(progressKey(id)));
+    return saved?.solved === true && Number.isSafeInteger(saved.checks) && saved.checks > 0 &&
+      Array.isArray(saved.route) && checkRoute(createPuzzle(id), saved.route).valid;
+  } catch {
+    return false;
+  }
 }
 
 function newRoute() {
@@ -36,7 +60,7 @@ function restore() {
   checks = 0;
   solved = false;
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey()));
+    const saved = JSON.parse(localStorage.getItem(progressKey(puzzle.id)));
     if (!Array.isArray(saved?.route) || saved.route.length !== SIZE) return;
     if (!saved.route.every((row, col) => {
       if (fixed.has(col)) return row === fixed.get(col);
@@ -45,6 +69,7 @@ function restore() {
     route = saved.route;
     checks = Number.isSafeInteger(saved.checks) && saved.checks >= 0 ? saved.checks : 0;
     solved = checks > 0 && saved.solved === true && checkRoute(puzzle, route).valid;
+    if (solved) markCompleted(puzzle.id);
   } catch {
     // Play can continue without browser storage.
   }
@@ -52,7 +77,7 @@ function restore() {
 
 function persist() {
   try {
-    localStorage.setItem(storageKey(), JSON.stringify({ route, checks, solved }));
+    localStorage.setItem(progressKey(puzzle.id), JSON.stringify({ route, checks, solved }));
   } catch {
     // An unavailable browser store should not interrupt a game.
   }
@@ -229,7 +254,60 @@ function urlFor(id, source = window.location.href) {
   return url;
 }
 
-function loadPuzzle(id, invalidDate = false) {
+function dateFor(id) {
+  return new Date(`${id}T00:00:00Z`);
+}
+
+function shiftDay(id, offset) {
+  const date = dateFor(id);
+  date.setUTCDate(date.getUTCDate() + offset);
+  return parsePuzzleId(date.toISOString().slice(0, 10));
+}
+
+function renderDayNavigation(id, today) {
+  const practice = id === 'practice';
+  const previous = practice ? null : shiftDay(id, -1);
+  const next = !practice && id < today ? shiftDay(id, 1) : null;
+  byId('date-controls').toggleAttribute('data-practice', practice);
+  for (const [controlId, day] of [['previous-day', previous], ['next-day', next]]) {
+    const link = byId(controlId);
+    link.hidden = !day;
+    if (day) link.href = urlFor(day).href;
+    else link.removeAttribute('href');
+  }
+}
+
+function renderArchive(today) {
+  const days = [];
+  const completed = new Map();
+  const isComplete = id => {
+    if (!completed.has(id)) completed.set(id, wasCompleted(id));
+    return completed.get(id);
+  };
+  for (let index = 0, id = today; index < archiveDays && id; index += 1, id = shiftDay(id, -1)) {
+    const item = element('li');
+    const link = element('a');
+    const time = element('time', '', dateLabel.format(dateFor(id)));
+    time.dateTime = id;
+    link.href = urlFor(id).href;
+    if (id === puzzle.id) link.setAttribute('aria-current', 'date');
+    link.append(time);
+    item.append(link);
+    if (isComplete(id)) item.append(element('span', 'day-solved', 'Solved'));
+    days.push(item);
+  }
+  byId('archive-days').replaceChildren(...days);
+
+  let streak = 0;
+  for (let id = isComplete(today) ? today : shiftDay(today, -1); id && isComplete(id); id = shiftDay(id, -1)) {
+    streak += 1;
+  }
+  const counter = byId('archive-streak');
+  counter.hidden = streak === 0;
+  counter.textContent = streak > 0 ? `${streak}-day streak` : '';
+}
+
+function loadPuzzle(id, today, invalidDate = false) {
   puzzle = createPuzzle(id);
   fixed = new Map([[0, puzzle.start], [SIZE - 1, puzzle.finish]]);
   for (const { col, row } of puzzle.towers) fixed.set(col, row);
@@ -237,7 +315,7 @@ function loadPuzzle(id, invalidDate = false) {
   renderBoard();
   renderRoute();
   const practice = id === 'practice';
-  const date = practice ? 'Practice map' : `${dateLabel.format(new Date(`${id}T00:00:00Z`))} UTC`;
+  const date = practice ? 'Practice map' : `${dateLabel.format(dateFor(id))} UTC`;
   byId('puzzle-label').textContent = practice ? 'PRACTICE ROUTE' : 'DAILY ROUTE PUZZLE';
   byId('date-stamp').textContent = date;
   byId('daily-link').toggleAttribute('aria-current', !practice);
@@ -246,6 +324,8 @@ function loadPuzzle(id, invalidDate = false) {
   byId('home-link').href = urlFor(null).href;
   byId('daily-link').href = urlFor(null).href;
   byId('practice-link').href = urlFor('practice').href;
+  renderDayNavigation(id, today);
+  renderArchive(today);
   byId('workbench').hidden = false;
   byId('initial-error').hidden = true;
   feedback(invalidDate ? 'That puzzle date is unavailable. Today’s puzzle is open.' : '');
@@ -254,19 +334,22 @@ function loadPuzzle(id, invalidDate = false) {
 
 function readLocation() {
   const day = new URL(window.location.href).searchParams.get('day');
+  const today = dayKey();
   const id = parsePuzzleId(day);
-  loadPuzzle(id ?? dayKey(), day !== null && id === null);
+  const available = id === 'practice' || (id && id <= today);
+  loadPuzzle(available ? id : today, today, day !== null && !available);
 }
 
-function switchPuzzle(event) {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+function switchPuzzle(event, link = event.currentTarget) {
+  if (!link?.href || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   try {
-    history.pushState({}, '', event.currentTarget.href);
+    history.pushState({}, '', link.href);
   } catch {
     return;
   }
   event.preventDefault();
   readLocation();
+  byId('board-title').focus();
 }
 
 function resultText() {
@@ -301,6 +384,10 @@ byId('check').addEventListener('click', () => {
   checks += 1;
   solved = result.valid;
   if (!solved) feedback('These parts of the route need a change.', 'error', result.issues);
+  else {
+    markCompleted(puzzle.id);
+    renderArchive(dayKey());
+  }
   renderResult();
   persist();
 });
@@ -332,10 +419,45 @@ byId('share').addEventListener('click', async () => {
   }
 });
 
-for (const id of ['home-link', 'daily-link', 'practice-link']) {
+byId('share-image').addEventListener('click', async event => {
+  if (!solved) return;
+  const button = event.currentTarget;
+  const id = puzzle.id;
+  const checkCount = checks;
+  button.disabled = true;
+  try {
+    const card = await createResultCard({
+      dateLabel: byId('date-stamp').textContent,
+      checkCount,
+      playUrl: urlFor(id, publicPuzzle).href,
+    });
+    if (puzzle.id !== id || !solved || checks !== checkCount) return;
+    const imageUrl = URL.createObjectURL(card);
+    const link = element('a');
+    link.href = imageUrl;
+    link.download = `ridge-relay-${id}.png`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(imageUrl), 10000);
+    byId('share-status').textContent = 'Result image downloaded.';
+  } catch {
+    if (puzzle.id === id && solved) byId('share-status').textContent = 'Could not make the image. Copy the text result instead.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+for (const id of ['home-link', 'daily-link', 'practice-link', 'previous-day', 'next-day']) {
   byId(id).addEventListener('click', switchPuzzle);
 }
+byId('archive-days').addEventListener('click', event => {
+  switchPuzzle(event, event.target.closest('a'));
+});
 window.addEventListener('popstate', readLocation);
+window.addEventListener('storage', event => {
+  if (puzzle && (event.key === null || event.key.startsWith(completionPrefix))) renderArchive(dayKey());
+});
 
 try {
   readLocation();

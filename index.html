@@ -41,7 +41,11 @@
         <h1 id="main-title">Across the ridge</h1>
         <p class="intro-copy">Bring the signal from Base to Summit. There’s one route through the terrain.</p>
       </div>
-      <span class="date-stamp" id="date-stamp"></span>
+      <div class="date-controls" id="date-controls">
+        <a class="day-step" id="previous-day" aria-label="Previous day" title="Previous day" hidden><span aria-hidden="true">‹</span></a>
+        <span class="date-stamp" id="date-stamp"></span>
+        <a class="day-step" id="next-day" aria-label="Next day" title="Next day" hidden><span aria-hidden="true">›</span></a>
+      </div>
     </section>
 
     <div class="workbench" id="workbench" hidden>
@@ -89,10 +93,18 @@
         <section class="panel signal" id="signal-panel" aria-labelledby="signal-title" hidden>
           <h2 id="signal-title">Signal delivered</h2>
           <p id="result-summary"></p>
-          <button class="button button-share" id="share" type="button">Copy result</button>
+          <div class="signal-actions">
+            <button class="button button-share" id="share" type="button">Copy result</button>
+            <button class="button button-quiet" id="share-image" type="button">Download result PNG</button>
+          </div>
           <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
           <label id="copy-fallback" class="copy-fallback" hidden>Copy this result<textarea id="share-text" rows="4" readonly></textarea></label>
         </section>
+        <details class="panel archive">
+          <summary>Recent puzzles <span id="archive-streak" class="archive-streak" hidden></span></summary>
+          <p class="archive-note">Your browser keeps solved days. A streak counts consecutive UTC dates ending today or yesterday.</p>
+          <ol id="archive-days" class="archive-days"></ol>
+        </details>
       </aside>
     </div>
     <p id="initial-error" class="error" role="alert" hidden></p>
