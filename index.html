@@ -84,11 +84,14 @@
       <aside class="side" aria-label="Puzzle help">
         <section class="panel rules" aria-labelledby="rules-title">
           <h2 id="rules-title">How to cross</h2>
-          <dl>
-            <div><dt>Move east</dt><dd>Pick one tile in each column. Each step stays level or moves one row up or down.</dd></div>
-            <div><dt>Keep the signal</dt><dd>Base, Summit, and any towers are locked into your route. Rocks are impassable.</dd></div>
-            <div><dt>Match the row counts</dt><dd>The first number is your current count. Match the target in every row.</dd></div>
-          </dl>
+          <details id="rule-details" open>
+            <summary id="rules-summary">How to cross</summary>
+            <dl>
+              <div><dt>Move east</dt><dd>Pick one tile in each column. Each step stays level or moves one row up or down.</dd></div>
+              <div><dt>Keep the signal</dt><dd>Base, Summit, and any towers are locked into your route. Rocks are impassable.</dd></div>
+              <div><dt>Match the row counts</dt><dd>The first number is your current count. Match the target in every row.</dd></div>
+            </dl>
+          </details>
         </section>
         <section class="panel signal" id="signal-panel" aria-labelledby="signal-title" hidden>
           <h2 id="signal-title">Signal delivered</h2>
@@ -114,7 +117,11 @@
   <footer class="shell footer">
     <span>HANZIVA LABS</span>
     <p>New daily puzzle at midnight UTC.</p>
-    <a href="https://github.com/YHQT-code/hanziva-ridge-relay">Source on GitHub</a>
+    <div class="footer-links">
+      <a href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/">Embed this puzzle</a>
+      <a href="https://github.com/YHQT-code/hanziva-ridge-relay">Source on GitHub</a>
+    </div>
+    <a id="full-game-link" target="_blank" rel="noopener noreferrer" hidden>Open full game <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>

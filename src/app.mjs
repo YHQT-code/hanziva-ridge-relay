@@ -10,6 +10,13 @@ const dateLabel = new Intl.DateTimeFormat('en-GB', {
 });
 const byId = id => document.getElementById(id);
 const terrain = byId('terrain');
+const embedded = new URL(window.location.href).searchParams.get('embed') === '1';
+
+if (embedded) {
+  document.documentElement.setAttribute('data-embed', '');
+  byId('rule-details').open = false;
+  byId('rule-details').parentElement.setAttribute('aria-labelledby', 'rules-summary');
+}
 
 let puzzle;
 let fixed;
@@ -246,10 +253,11 @@ function arrowTarget(row, col, key) {
   return null;
 }
 
-function urlFor(id, source = window.location.href) {
-  const url = new URL(source);
+function urlFor(id, source) {
+  const url = new URL(source ?? window.location.href);
   url.search = '';
   url.hash = '';
+  if (source === undefined && embedded) url.searchParams.set('embed', '1');
   if (id) url.searchParams.set('day', id);
   return url;
 }
@@ -324,6 +332,11 @@ function loadPuzzle(id, today, invalidDate = false) {
   byId('home-link').href = urlFor(null).href;
   byId('daily-link').href = urlFor(null).href;
   byId('practice-link').href = urlFor('practice').href;
+  if (embedded) {
+    const fullGame = byId('full-game-link');
+    fullGame.href = urlFor(id, window.location.href).href;
+    fullGame.hidden = false;
+  }
   renderDayNavigation(id, today);
   renderArchive(today);
   byId('workbench').hidden = false;

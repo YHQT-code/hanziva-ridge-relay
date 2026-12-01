@@ -157,6 +157,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .side { display: grid; gap: 1rem; }
 .rules, .signal { padding: 1.1rem; }
 .rules { background-color: #f9f4e7; background-image: repeating-radial-gradient(ellipse at 113% -30%, transparent 0 22px, #d1baa52b 23px 24px, transparent 25px 33px); }
+.rules summary { display: none; }
 .rules dl { margin: .8rem 0 0; }
 .rules dl div { padding: .72rem 0; border-top: 1px solid #e2d6c1; }
 .rules dl div:last-child { padding-bottom: .16rem; }
@@ -182,9 +183,9 @@ a { color: inherit; text-underline-offset: .2em; }
 .archive-days .day-solved { color: var(--green); font-size: .75rem; }
 .error { color: #7a3022; background: #faebe3; padding: .7rem 1rem; }
 .footer { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; border-top: 1px solid var(--border); padding: .85rem 0 1.3rem; color: var(--muted); font-size: .73rem; }
-.footer span { font-family: var(--code); font-weight: 750; letter-spacing: .09em; }
+.footer > span { font-family: var(--code); font-weight: 750; letter-spacing: .09em; }
 .footer p { margin: 0; }
-.footer a { margin-left: auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-left: auto; }
 
 @media (max-width: 720px) {
   .workbench { grid-template-columns: minmax(0, 1fr); }
@@ -202,5 +203,29 @@ a { color: inherit; text-underline-offset: .2em; }
   .board-layout { gap: .25rem; }
   .legend { gap: .4rem .65rem; }
   .actions { gap: .4rem; }
-  .footer a { margin-left: 0; }
+  .footer-links { margin-left: 0; }
 }
+
+[data-embed] .shell { width: min(100% - 1rem, 37rem); }
+[data-embed] .header-inner { min-height: 44px; }
+[data-embed] .intro { justify-content: center; align-items: center; margin: .3rem 0 .45rem; }
+[data-embed] .intro > :first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-embed] .workbench { grid-template-columns: minmax(0, 1fr); gap: .6rem; margin-bottom: .65rem; }
+[data-embed] .board-panel { padding-block: .65rem .75rem; }
+[data-embed] .panel-heading { margin-bottom: .45rem; }
+[data-embed] .legend { margin-block: .6rem .7rem; }
+[data-embed] .side { gap: .5rem; }
+[data-embed] .signal { grid-row: 1; }
+[data-embed] .rules { padding: 0 1rem; }
+[data-embed] .rules h2, [data-embed] .footer > :not(#full-game-link) { display: none; }
+[data-embed] .rules summary { display: list-item; min-height: 44px; padding-block: .7rem; font-size: .88rem; font-weight: 750; cursor: pointer; }
+[data-embed] .rules dl { margin-top: 0; padding-bottom: .7rem; }
+[data-embed] .footer { justify-content: center; padding: 0; }
+[data-embed] #full-game-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
