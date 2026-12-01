@@ -10,6 +10,7 @@ Plot one route across a six-column mountain ridge. Each step can stay level, ris
 
 - The daily board changes at midnight UTC. The recent archive shows the last 14 days. A `?day=YYYY-MM-DD` link opens that board once its date has arrived.
 - Tap or select a tile in each column. The gates and tower are fixed. Check the row totals while adjusting your route.
+- Use **Copy challenge link** to send the open board before or after solving. The link opens the same puzzle in the selected language and shares none of your progress.
 - Try the practice board to learn the rules. After solving, copy a result or download a PNG that shows the date and check count. Both sharing options keep the route hidden.
 - Switch between English and Simplified Chinese in the game. The game, puzzle history, and text share use the selected language. The PNG card uses English.
 

@@ -81,6 +81,11 @@
           <div class="actions">
             <button class="button button-primary" id="check" type="button" data-copy="check">Check route</button>
             <button class="button button-quiet" id="reset" type="button" data-copy="reset">Reset route</button>
+            <button class="button button-quiet" id="challenge" type="button" data-copy="challenge">Copy challenge link</button>
+          </div>
+          <div id="challenge-share">
+            <p class="share-status" role="status" aria-live="polite"></p>
+            <label class="copy-fallback" hidden><span data-copy="challengeFallback">Copy this challenge link</span><textarea rows="2" readonly></textarea></label>
           </div>
           <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
         </div>

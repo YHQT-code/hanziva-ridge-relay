@@ -143,7 +143,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .route-line.is-broken { height: 2px; background: repeating-linear-gradient(to right, #973924 0 4px, transparent 4px 8px); }
 .legend { display: flex; flex-wrap: wrap; gap: .48rem 1rem; justify-content: center; margin: .85rem 0 1rem; padding: 0; list-style: none; color: var(--muted); font-size: .75rem; }
 .legend li { display: inline-flex; align-items: center; gap: .3rem; }
-.actions { display: flex; justify-content: center; gap: .55rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
 .button { border: 1px solid transparent; border-radius: .28rem; min-height: 44px; padding: .5rem .9rem; font-size: .85rem; font-weight: 700; }
 .button-primary { background: var(--accent); color: #fffdf8; }
 .button-primary:hover { background: var(--accent-hover); }
@@ -171,6 +171,8 @@ a { color: inherit; text-underline-offset: .2em; }
 .button-share { color: #fffdf8; background: #34543b; }
 .button-share:hover { background: #24432d; }
 .signal .share-status:empty { display: none; }
+.board-panel .share-status { margin: .5rem 0 0; text-align: center; font-size: .82rem; color: var(--green); }
+.board-panel .share-status:empty { margin: 0; }
 .copy-fallback { display: grid; gap: .35rem; margin-top: .6rem; font-size: .78rem; }
 .copy-fallback textarea { width: 100%; min-width: 0; background: white; border: 1px solid #b7c7b0; border-radius: .25rem; resize: vertical; font-family: var(--code); }
 .archive summary { padding: .75rem 1rem; cursor: pointer; font-size: .88rem; font-weight: 750; }
