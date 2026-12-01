@@ -200,12 +200,12 @@ function isRow(row) {
   return Number.isInteger(row) && row >= 0 && row < SIZE;
 }
 
-export function checkRoute(puzzle, route) {
+export function checkRoute(puzzle, route, formatIssue = (_key, message) => message) {
   if (!Array.isArray(route) || route.length !== SIZE) {
     return {
       complete: false,
       valid: false,
-      issues: [`Choose one route tile in each of the ${SIZE} columns.`],
+      issues: [formatIssue('routeLength', `Choose one route tile in each of the ${SIZE} columns.`, SIZE)],
       rowCounts: Array(SIZE).fill(0),
     };
   }
@@ -220,17 +220,19 @@ export function checkRoute(puzzle, route) {
     const row = route[col];
     if (!isRow(row)) {
       complete = false;
-      issues.push(row === null ? `Column ${col + 1} is empty.` : `Column ${col + 1} needs a valid row.`);
+      issues.push(row === null
+        ? formatIssue('empty', `Column ${col + 1} is empty.`, col + 1)
+        : formatIssue('invalidRow', `Column ${col + 1} needs a valid row.`, col + 1));
       continue;
     }
     if (fixed.has(col) && row !== fixed.get(col)) {
-      if (col === 0) issues.push('The route must begin at the start station.');
-      else if (col === SIZE - 1) issues.push('The route must end at the finish station.');
-      else issues.push(`The route must pass through the signal tower in column ${col + 1}.`);
+      if (col === 0) issues.push(formatIssue('start', 'The route must begin at the start station.'));
+      else if (col === SIZE - 1) issues.push(formatIssue('finish', 'The route must end at the finish station.'));
+      else issues.push(formatIssue('tower', `The route must pass through the signal tower in column ${col + 1}.`, col + 1));
     }
-    if (puzzle.blocked[row][col]) issues.push(`Column ${col + 1} uses a blocked tile.`);
+    if (puzzle.blocked[row][col]) issues.push(formatIssue('blocked', `Column ${col + 1} uses a blocked tile.`, col + 1));
     if (isRow(route[col - 1]) && Math.abs(row - route[col - 1]) > 1) {
-      issues.push(`Move at most one row between columns ${col} and ${col + 1}.`);
+      issues.push(formatIssue('jump', `Move at most one row between columns ${col} and ${col + 1}.`, col, col + 1));
     }
   }
 
@@ -239,7 +241,8 @@ export function checkRoute(puzzle, route) {
     const target = puzzle.quotas[row];
     if (selected === target || (!complete && selected < target)) continue;
     const tiles = target === 1 ? 'tile' : 'tiles';
-    issues.push(`Row ${'ABCDEF'[row]} needs ${target} route ${tiles}. You selected ${selected}.`);
+    const rowName = 'ABCDEF'[row];
+    issues.push(formatIssue('quota', `Row ${rowName} needs ${target} route ${tiles}. You selected ${selected}.`, rowName, target, selected));
   }
   return { complete, valid: complete && issues.length === 0, issues, rowCounts };
 }

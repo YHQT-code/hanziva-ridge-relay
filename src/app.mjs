@@ -1,16 +1,16 @@
 import { SIZE, checkRoute, createPuzzle, dayKey, parsePuzzleId } from './puzzle.mjs';
 import { createResultCard } from './card.mjs';
+import { chineseLabels, chineseRouteIssue, localeCopy } from './locale.mjs';
 
 const rowNames = 'ABCDEF';
 const publicPuzzle = 'https://yhqt-code.github.io/hanziva-ridge-relay/';
 const completionPrefix = 'ridge-relay:v1:completed:';
 const archiveDays = 14;
-const dateLabel = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-});
 const byId = id => document.getElementById(id);
 const terrain = byId('terrain');
 const embedded = new URL(window.location.href).searchParams.get('embed') === '1';
+const staticText = [...document.querySelectorAll('[data-copy]')].map(node => [node, node.textContent]);
+const staticLabels = [...document.querySelectorAll('[data-label]')].map(node => [node, node.getAttribute('aria-label')]);
 
 if (embedded) {
   document.documentElement.setAttribute('data-embed', '');
@@ -25,6 +25,28 @@ let route;
 let checks;
 let solved;
 let cursor;
+let language;
+let copy = localeCopy.en;
+let dateLabel;
+
+function setLanguage(nextLanguage) {
+  if (nextLanguage === language) return false;
+  language = nextLanguage;
+  copy = localeCopy[language];
+  document.documentElement.lang = copy.tag;
+  dateLabel = new Intl.DateTimeFormat(copy.dateTag, {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+  for (const [node, english] of staticText) {
+    node.textContent = language === 'zh' ? chineseLabels[node.dataset.copy] : english;
+  }
+  for (const [node, english] of staticLabels) {
+    const label = language === 'zh' ? chineseLabels[node.dataset.label] : english;
+    node.setAttribute('aria-label', label);
+    if (node.hasAttribute('title')) node.title = label;
+  }
+  return true;
+}
 
 function element(tag, classes, text) {
   const node = document.createElement(tag);
@@ -98,8 +120,6 @@ function tileKind(row, col) {
   return 'tower';
 }
 
-const landmarks = { base: 'Base', tower: 'Signal tower', finish: 'Summit', rock: 'Rock' };
-
 function createTile(row, col) {
   const kind = tileKind(row, col);
   const tile = element('button', 'tile');
@@ -164,7 +184,7 @@ function renderRoute() {
     segments.push(segment);
   }
   byId('route-lines').replaceChildren(...segments);
-  byId('board-progress').textContent = `${placed} / ${SIZE} tiles`;
+  byId('board-progress').textContent = copy.progress(placed, SIZE);
 
   const quotas = byId('quotas').children;
   for (const [row, entries] of tiles.entries()) {
@@ -172,7 +192,7 @@ function renderRoute() {
     const target = puzzle.quotas[row];
     const quota = quotas[row];
     quota.textContent = `${current}/${target}`;
-    quota.setAttribute('aria-label', `Row ${rowNames[row]} has ${current} of ${target} route tiles`);
+    quota.setAttribute('aria-label', copy.rowLabel(rowNames[row], current, target));
     quota.classList.toggle('is-met', current === target);
     quota.classList.toggle('is-over', current > target);
 
@@ -181,8 +201,8 @@ function renderRoute() {
       tile.classList.toggle('selected', selected);
       tile.classList.toggle('invalid', selected && invalidColumns.has(col));
       if (!tile.disabled) tile.setAttribute('aria-pressed', String(selected));
-      const name = landmarks[kind] ?? (tile.disabled ? 'Column locked' : 'Choose tile');
-      tile.setAttribute('aria-label', `${rowNames[row]}${col + 1} · ${name} · row ${current} of ${target}`);
+      const name = copy.landmarks[kind] ?? (tile.disabled ? copy.locked : copy.choose);
+      tile.setAttribute('aria-label', copy.tileLabel(tile.dataset.coordinate, name, current, target));
       mark.className = 'tile-mark';
       if (kind || selected) mark.classList.add(`mark-${kind ?? 'selected'}`);
       mark.hidden = !(kind || selected);
@@ -209,9 +229,8 @@ function renderResult() {
   byId('share-status').textContent = '';
   byId('copy-fallback').hidden = true;
   if (solved) {
-    const result = `Solved in ${checks} ${checks === 1 ? 'check' : 'checks'}.`;
-    byId('result-summary').textContent = result;
-    feedback('You carried the signal to the summit.', 'success');
+    byId('result-summary').textContent = copy.result(checks);
+    feedback(copy.victory, 'success');
   }
 }
 
@@ -253,12 +272,13 @@ function arrowTarget(row, col, key) {
   return null;
 }
 
-function urlFor(id, source) {
+function urlFor(id, source, targetLanguage = language) {
   const url = new URL(source ?? window.location.href);
   url.search = '';
   url.hash = '';
   if (source === undefined && embedded) url.searchParams.set('embed', '1');
   if (id) url.searchParams.set('day', id);
+  if (targetLanguage === 'zh') url.searchParams.set('lang', 'zh');
   return url;
 }
 
@@ -301,7 +321,7 @@ function renderArchive(today) {
     if (id === puzzle.id) link.setAttribute('aria-current', 'date');
     link.append(time);
     item.append(link);
-    if (isComplete(id)) item.append(element('span', 'day-solved', 'Solved'));
+    if (isComplete(id)) item.append(element('span', 'day-solved', copy.solved));
     days.push(item);
   }
   byId('archive-days').replaceChildren(...days);
@@ -312,19 +332,21 @@ function renderArchive(today) {
   }
   const counter = byId('archive-streak');
   counter.hidden = streak === 0;
-  counter.textContent = streak > 0 ? `${streak}-day streak` : '';
+  counter.textContent = streak > 0 ? copy.streak(streak) : '';
 }
 
-function loadPuzzle(id, today, invalidDate = false) {
-  puzzle = createPuzzle(id);
-  fixed = new Map([[0, puzzle.start], [SIZE - 1, puzzle.finish]]);
-  for (const { col, row } of puzzle.towers) fixed.set(col, row);
-  restore();
+function loadPuzzle(id, today, invalidDate, preserveProgress) {
+  if (!preserveProgress) {
+    puzzle = createPuzzle(id);
+    fixed = new Map([[0, puzzle.start], [SIZE - 1, puzzle.finish]]);
+    for (const { col, row } of puzzle.towers) fixed.set(col, row);
+    restore();
+  }
   renderBoard();
   renderRoute();
   const practice = id === 'practice';
-  const date = practice ? 'Practice map' : `${dateLabel.format(dateFor(id))} UTC`;
-  byId('puzzle-label').textContent = practice ? 'PRACTICE ROUTE' : 'DAILY ROUTE PUZZLE';
+  const date = practice ? copy.practiceMap : copy.schedule(dateLabel.format(dateFor(id)));
+  byId('puzzle-label').textContent = practice ? copy.practiceLabel : copy.dailyLabel;
   byId('date-stamp').textContent = date;
   byId('daily-link').toggleAttribute('aria-current', !practice);
   byId('practice-link').toggleAttribute('aria-current', practice);
@@ -332,6 +354,13 @@ function loadPuzzle(id, today, invalidDate = false) {
   byId('home-link').href = urlFor(null).href;
   byId('daily-link').href = urlFor(null).href;
   byId('practice-link').href = urlFor('practice').href;
+  const languageLink = byId('language-link');
+  const target = language === 'zh' ? 'en' : 'zh';
+  const pinnedDay = new URL(window.location.href).searchParams.has('day') ? id : null;
+  languageLink.href = urlFor(pinnedDay, undefined, target).href;
+  languageLink.lang = localeCopy[target].tag;
+  languageLink.hreflang = localeCopy[target].tag;
+  languageLink.textContent = target === 'en' ? 'English' : '中文';
   if (embedded) {
     const fullGame = byId('full-game-link');
     fullGame.href = urlFor(id, window.location.href).href;
@@ -341,16 +370,19 @@ function loadPuzzle(id, today, invalidDate = false) {
   renderArchive(today);
   byId('workbench').hidden = false;
   byId('initial-error').hidden = true;
-  feedback(invalidDate ? 'That puzzle date is unavailable. Today’s puzzle is open.' : '');
+  feedback(invalidDate ? copy.invalidDate : '');
   renderResult();
 }
 
 function readLocation() {
-  const day = new URL(window.location.href).searchParams.get('day');
+  const params = new URL(window.location.href).searchParams;
+  const languageChanged = setLanguage(params.get('lang') === 'zh' ? 'zh' : 'en');
+  const day = params.get('day');
   const today = dayKey();
   const id = parsePuzzleId(day);
   const available = id === 'practice' || (id && id <= today);
-  loadPuzzle(available ? id : today, today, day !== null && !available);
+  const activeDay = available ? id : today;
+  loadPuzzle(activeDay, today, day !== null && !available, languageChanged && puzzle?.id === activeDay);
 }
 
 function switchPuzzle(event, link = event.currentTarget) {
@@ -362,12 +394,11 @@ function switchPuzzle(event, link = event.currentTarget) {
   }
   event.preventDefault();
   readLocation();
-  byId('board-title').focus();
+  (link.id === 'language-link' ? link : byId('board-title')).focus();
 }
 
 function resultText() {
-  const title = puzzle.id === 'practice' ? 'Ridge Relay · Practice' : `Ridge Relay · ${puzzle.id} UTC`;
-  return `${title}\nSolved in ${checks} ${checks === 1 ? 'check' : 'checks'}.\n${urlFor(puzzle.id, publicPuzzle).href}`;
+  return `${copy.shareTitle(puzzle.id)}\n${copy.result(checks)}\n${urlFor(puzzle.id, publicPuzzle).href}`;
 }
 
 terrain.addEventListener('click', event => {
@@ -389,14 +420,14 @@ terrain.addEventListener('keydown', event => {
 
 byId('check').addEventListener('click', () => {
   if (solved) return;
-  const result = checkRoute(puzzle, route);
+  const result = checkRoute(puzzle, route, language === 'zh' ? chineseRouteIssue : undefined);
   if (!result.complete) {
-    feedback('Choose one route tile in every column.', '', result.issues);
+    feedback(copy.incomplete, '', result.issues);
     return;
   }
   checks += 1;
   solved = result.valid;
-  if (!solved) feedback('These parts of the route need a change.', 'error', result.issues);
+  if (!solved) feedback(copy.needsChange, 'error', result.issues);
   else {
     markCompleted(puzzle.id);
     renderArchive(dayKey());
@@ -409,7 +440,7 @@ byId('reset').addEventListener('click', () => {
   route = newRoute();
   checks = 0;
   solved = false;
-  feedback('Route reset. The fixed stops are still in place.');
+  feedback(copy.reset);
   renderRoute();
   renderResult();
   persist();
@@ -421,7 +452,7 @@ byId('share').addEventListener('click', async () => {
   const current = puzzle.id;
   try {
     await navigator.clipboard.writeText(text);
-    if (puzzle.id === current && solved) byId('share-status').textContent = 'Result copied.';
+    if (puzzle.id === current && solved) byId('share-status').textContent = copy.copied;
   } catch {
     if (puzzle.id !== current || !solved) return;
     const field = byId('share-text');
@@ -442,7 +473,7 @@ byId('share-image').addEventListener('click', async event => {
     const card = await createResultCard({
       dateLabel: byId('date-stamp').textContent,
       checkCount,
-      playUrl: urlFor(id, publicPuzzle).href,
+      playUrl: urlFor(id, publicPuzzle, 'en').href,
     });
     if (puzzle.id !== id || !solved || checks !== checkCount) return;
     const imageUrl = URL.createObjectURL(card);
@@ -453,15 +484,15 @@ byId('share-image').addEventListener('click', async event => {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(imageUrl), 10000);
-    byId('share-status').textContent = 'Result image downloaded.';
+    byId('share-status').textContent = copy.imageSaved;
   } catch {
-    if (puzzle.id === id && solved) byId('share-status').textContent = 'Could not make the image. Copy the text result instead.';
+    if (puzzle.id === id && solved) byId('share-status').textContent = copy.imageError;
   } finally {
     button.disabled = false;
   }
 });
 
-for (const id of ['home-link', 'daily-link', 'practice-link', 'previous-day', 'next-day']) {
+for (const id of ['home-link', 'daily-link', 'practice-link', 'language-link', 'previous-day', 'next-day']) {
   byId(id).addEventListener('click', switchPuzzle);
 }
 byId('archive-days').addEventListener('click', event => {
@@ -475,7 +506,7 @@ window.addEventListener('storage', event => {
 try {
   readLocation();
 } catch (error) {
-  byId('initial-error').textContent = 'The puzzle could not open. Reload this page to try again.';
+  byId('initial-error').textContent = copy.loadError;
   byId('initial-error').hidden = false;
   console.error(error);
 }

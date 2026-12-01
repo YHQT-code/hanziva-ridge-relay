@@ -15,21 +15,22 @@
   <meta property="og:image:alt" content="The six-column Ridge Relay board with numbered tiles per row and a signal tower.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yhqt-code.github.io/hanziva-ridge-relay/">
-  <title>HANZIVA Ridge Relay · Daily Route Puzzle</title>
+  <title data-copy="pageTitle">HANZIVA Ridge Relay · Daily Route Puzzle</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.mjs"></script>
 </head>
 <body>
-  <a class="skip-link" href="#board-title">Skip to puzzle</a>
+  <a class="skip-link" href="#board-title" data-copy="skip">Skip to puzzle</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./" id="home-link" aria-label="Ridge Relay home">
+      <a class="brand" href="./" id="home-link" aria-label="Ridge Relay home" data-label="homeLabel">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
-        <span>RIDGE RELAY</span>
+        <span data-copy="brand">RIDGE RELAY</span>
       </a>
-      <nav class="modes" aria-label="Puzzle mode">
-        <a id="daily-link" href="./" aria-current="page">Daily</a>
-        <a id="practice-link" href="?day=practice">Practice</a>
+      <nav class="modes" aria-label="Puzzle mode and language" data-label="modeLabel">
+        <a id="daily-link" href="./" aria-current="page" data-copy="daily">Daily</a>
+        <a id="practice-link" href="?day=practice" data-copy="practice">Practice</a>
+        <a id="language-link" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
       </nav>
     </div>
   </header>
@@ -38,13 +39,13 @@
     <section class="intro" aria-labelledby="main-title">
       <div>
         <p class="puzzle-label" id="puzzle-label">DAILY ROUTE PUZZLE</p>
-        <h1 id="main-title">Across the ridge</h1>
-        <p class="intro-copy">Bring the signal from Base to Summit. There’s one route through the terrain.</p>
+        <h1 id="main-title" data-copy="title">Across the ridge</h1>
+        <p class="intro-copy" data-copy="intro">Bring the signal from Base to Summit. There’s one route through the terrain.</p>
       </div>
       <div class="date-controls" id="date-controls">
-        <a class="day-step" id="previous-day" aria-label="Previous day" title="Previous day" hidden><span aria-hidden="true">‹</span></a>
+        <a class="day-step" id="previous-day" aria-label="Previous day" title="Previous day" data-label="previous" hidden><span aria-hidden="true">‹</span></a>
         <span class="date-stamp" id="date-stamp"></span>
-        <a class="day-step" id="next-day" aria-label="Next day" title="Next day" hidden><span aria-hidden="true">›</span></a>
+        <a class="day-step" id="next-day" aria-label="Next day" title="Next day" data-label="next" hidden><span aria-hidden="true">›</span></a>
       </div>
     </section>
 
@@ -52,76 +53,76 @@
       <section class="game" aria-labelledby="board-title">
         <div class="panel board-panel">
           <div class="panel-heading">
-            <h2 id="board-title" tabindex="-1">Route map</h2>
+            <h2 id="board-title" tabindex="-1" data-copy="boardTitle">Route map</h2>
             <span id="board-progress" class="progress"></span>
           </div>
           <div class="board-layout" id="board-layout">
-            <span class="column-guide" aria-hidden="true">ROW</span>
+            <span class="column-guide" aria-hidden="true" data-copy="rowHeading">ROW</span>
             <div id="columns" class="columns" aria-hidden="true"></div>
-            <span class="column-guide quota-guide" aria-hidden="true">COUNT</span>
+            <span class="column-guide quota-guide" aria-hidden="true" data-copy="countHeading">COUNT</span>
             <div id="rows" class="rows" aria-hidden="true"></div>
             <div class="terrain-window">
               <div class="terrain" id="terrain" role="group" aria-labelledby="board-title" aria-describedby="board-help"></div>
               <div id="route-lines" class="route-lines" aria-hidden="true"></div>
             </div>
-            <div id="quotas" class="quotas" aria-label="Route tile counts by row"></div>
+            <div id="quotas" class="quotas" aria-label="Route tile counts by row" data-label="quotaLabel"></div>
           </div>
-          <p id="board-help" class="sr-only">Select one route tile per column. In the grid, use arrow keys to move and Enter or Space to select or clear a tile. Base, Summit, and signal towers are fixed.</p>
-          <ul class="legend" aria-label="Map legend">
-            <li><span class="tile-mark mark-base" aria-hidden="true"></span>Base</li>
-            <li><span class="tile-mark mark-tower" aria-hidden="true"></span>Tower</li>
-            <li><span class="tile-mark mark-finish" aria-hidden="true"></span>Summit</li>
-            <li><span class="tile-mark mark-rock" aria-hidden="true"></span>Rock</li>
+          <p id="board-help" class="sr-only" data-copy="boardHelp">Select one route tile per column. In the grid, use arrow keys to move and Enter or Space to select or clear a tile. Base, Summit, and signal towers are fixed.</p>
+          <ul class="legend" aria-label="Map legend" data-label="legendLabel">
+            <li><span class="tile-mark mark-base" aria-hidden="true"></span><span data-copy="base">Base</span></li>
+            <li><span class="tile-mark mark-tower" aria-hidden="true"></span><span data-copy="tower">Tower</span></li>
+            <li><span class="tile-mark mark-finish" aria-hidden="true"></span><span data-copy="finish">Summit</span></li>
+            <li><span class="tile-mark mark-rock" aria-hidden="true"></span><span data-copy="rock">Rock</span></li>
           </ul>
           <div class="actions">
-            <button class="button button-primary" id="check" type="button">Check route</button>
-            <button class="button button-quiet" id="reset" type="button">Reset route</button>
+            <button class="button button-primary" id="check" type="button" data-copy="check">Check route</button>
+            <button class="button button-quiet" id="reset" type="button" data-copy="reset">Reset route</button>
           </div>
           <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
         </div>
       </section>
 
-      <aside class="side" aria-label="Puzzle help">
+      <aside class="side" aria-label="Puzzle help" data-label="helpLabel">
         <section class="panel rules" aria-labelledby="rules-title">
-          <h2 id="rules-title">How to cross</h2>
+          <h2 id="rules-title" data-copy="rules">How to cross</h2>
           <details id="rule-details" open>
-            <summary id="rules-summary">How to cross</summary>
+            <summary id="rules-summary" data-copy="rules">How to cross</summary>
             <dl>
-              <div><dt>Move east</dt><dd>Pick one tile in each column. Each step stays level or moves one row up or down.</dd></div>
-              <div><dt>Keep the signal</dt><dd>Base, Summit, and any towers are locked into your route. Rocks are impassable.</dd></div>
-              <div><dt>Match the row counts</dt><dd>The first number is your current count. Match the target in every row.</dd></div>
+              <div><dt data-copy="move">Move east</dt><dd data-copy="moveHelp">Pick one tile in each column. Each step stays level or moves one row up or down.</dd></div>
+              <div><dt data-copy="signal">Keep the signal</dt><dd data-copy="signalHelp">Base, Summit, and any towers are locked into your route. Rocks are impassable.</dd></div>
+              <div><dt data-copy="counts">Match the row counts</dt><dd data-copy="countsHelp">The first number is your current count. Match the target in every row.</dd></div>
             </dl>
           </details>
         </section>
         <section class="panel signal" id="signal-panel" aria-labelledby="signal-title" hidden>
-          <h2 id="signal-title">Signal delivered</h2>
+          <h2 id="signal-title" data-copy="signalDelivered">Signal delivered</h2>
           <p id="result-summary"></p>
           <div class="signal-actions">
-            <button class="button button-share" id="share" type="button">Copy result</button>
-            <button class="button button-quiet" id="share-image" type="button">Download result PNG</button>
+            <button class="button button-share" id="share" type="button" data-copy="share">Copy result</button>
+            <button class="button button-quiet" id="share-image" type="button" data-copy="shareImage">Download result PNG</button>
           </div>
           <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
-          <label id="copy-fallback" class="copy-fallback" hidden>Copy this result<textarea id="share-text" rows="4" readonly></textarea></label>
+          <label id="copy-fallback" class="copy-fallback" hidden><span data-copy="copyFallback">Copy this result</span><textarea id="share-text" rows="4" readonly></textarea></label>
         </section>
         <details class="panel archive">
-          <summary>Recent puzzles <span id="archive-streak" class="archive-streak" hidden></span></summary>
-          <p class="archive-note">Your browser keeps solved days. A streak counts consecutive UTC dates ending today or yesterday.</p>
+          <summary><span data-copy="archive">Recent puzzles</span> <span id="archive-streak" class="archive-streak" hidden></span></summary>
+          <p class="archive-note" data-copy="archiveNote">Your browser keeps solved days. A streak counts consecutive UTC dates ending today or yesterday.</p>
           <ol id="archive-days" class="archive-days"></ol>
         </details>
       </aside>
     </div>
     <p id="initial-error" class="error" role="alert" hidden></p>
-    <noscript><p class="error">Enable JavaScript to play Ridge Relay.</p></noscript>
+    <noscript><p class="error">Enable JavaScript to play Ridge Relay. <span lang="zh-CN">请启用 JavaScript 来玩《山脊接力》。</span></p></noscript>
   </main>
 
   <footer class="shell footer">
     <span>HANZIVA LABS</span>
-    <p>New daily puzzle at midnight UTC.</p>
+    <p data-copy="newPuzzle">New daily puzzle at midnight UTC.</p>
     <div class="footer-links">
-      <a href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/">Embed this puzzle</a>
-      <a href="https://github.com/YHQT-code/hanziva-ridge-relay">Source on GitHub</a>
+      <a href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/" data-copy="embed">Embed this puzzle</a>
+      <a href="https://github.com/YHQT-code/hanziva-ridge-relay" data-copy="source">Source on GitHub</a>
     </div>
-    <a id="full-game-link" target="_blank" rel="noopener noreferrer" hidden>Open full game <span aria-hidden="true">↗</span></a>
+    <a id="full-game-link" target="_blank" rel="noopener noreferrer" hidden><span data-copy="fullGame">Open full game</span> <span aria-hidden="true">↗</span></a>
   </footer>
 </body>
 </html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="山脊接力是一款免费的中文日更路径谜题。每列选一格，绕开岩石，经过信号塔，并满足每行的格数线索。">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-ridge-relay/zh/">
+  <meta property="og:title" content="山脊接力 · 中文每日路径谜题">
+  <meta property="og:description" content="每天一张六列棋盘。用行格数线索找出连接起点、信号塔和终点的唯一线路。">
+  <meta property="og:image" content="https://yhqt-code.github.io/hanziva-ridge-relay/assets/preview.jpg">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-ridge-relay/zh/">
+  <title>山脊接力 · 中文每日路径谜题</title>
+  <style>
+    :root { color-scheme: light; font: 17px/1.7 system-ui, sans-serif; color: #222d26; background: #f1ede0; }
+    body { margin: 0; padding: clamp(1.25rem, 5vw, 4rem); }
+    main, footer { max-width: 39rem; margin-inline: auto; }
+    h1 { font-size: clamp(2.6rem, 9vw, 5.1rem); line-height: 1.05; margin: .35em 0; letter-spacing: -.03em; }
+    h2 { font-size: 1.45rem; margin: 1.55em 0 .45em; }
+    nav { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.3rem; }
+    a { color: #254c39; text-underline-offset: .22em; }
+    nav a { display: inline-block; border: 1px solid #244432; border-radius: .3rem; padding: .58rem .85rem; text-decoration: none; }
+    nav a:first-child { background: #244432; color: #fffef8; }
+    a:focus-visible { outline: 3px solid #984d2f; outline-offset: .2em; }
+    footer { border-top: 1px solid #bab9a6; margin-top: 2.3rem; padding-top: .8rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="https://yhqt-code.github.io/hanziva-labs/">HANZIVA Labs</a>
+    <h1>山脊接力</h1>
+    <p>找出一条穿过六列棋盘的线路，把信号从起点送到终点。相同的 UTC 日期会打开同一张题。</p>
+    <nav aria-label="开始游戏">
+      <a href="../?lang=zh">玩今天的题</a>
+      <a href="../?lang=zh&amp;day=practice">练习题</a>
+    </nav>
+    <h2>怎样过山脊</h2>
+    <ol>
+      <li>每列选一格。每向右推进一列，可以保持高度或上下移动一行。</li>
+      <li>起点、信号塔和终点已经锁定，岩石格不能进入。</li>
+      <li>看棋盘右侧的行格数。左边是当前选中数，右边是目标数。全部满足后检查路线。</li>
+    </ol>
+    <p>电脑上可用方向键移动焦点，再用回车或空格选格。手机直接点格子。解出后可分享题目日期，链接不会带上解答。</p>
+  </main>
+  <footer><a href="https://github.com/YHQT-code/hanziva-ridge-relay">查看开源代码</a></footer>
+</body>
+</html>

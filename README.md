@@ -4,13 +4,14 @@ Plot one route across a six-column mountain ridge. Each step can stay level, ris
 
 每天一张 6×6 山脊谜题。每列选一格，相邻两列高度最多差一格，绕开岩石、经过信号塔，并满足每行的格数线索。
 
-[Play today's puzzle](https://yhqt-code.github.io/hanziva-ridge-relay/)
+[Play today's puzzle](https://yhqt-code.github.io/hanziva-ridge-relay/) · [直接玩中文版](https://yhqt-code.github.io/hanziva-ridge-relay/?lang=zh) · [中文玩法](https://yhqt-code.github.io/hanziva-ridge-relay/zh/)
 
 ## Play
 
 - The daily board changes at midnight UTC. The recent archive shows the last 14 days. A `?day=YYYY-MM-DD` link opens that board once its date has arrived.
 - Tap or select a tile in each column. The gates and tower are fixed. Check the row totals while adjusting your route.
 - Try the practice board to learn the rules. After solving, copy a result or download a PNG that shows the date and check count. Both sharing options keep the route hidden.
+- Switch between English and Simplified Chinese in the game. The game, puzzle history, and text share use the selected language. The PNG card uses English.
 
 Completed days and the streak stay in the current browser. A daily solve adds that UTC date to the streak. Practice boards do not count.
 
@@ -32,5 +33,7 @@ node scripts/package.mjs
 ```
 
 The packaging command writes `dist/ridge-relay.html` with the CSS and JavaScript embedded. The daily generator is deterministic and validates uniqueness with a bounded route search. The same date should open the same board after release.
+
+[Try the keyboard reproduction task](https://yhqt-code.github.io/hanziva-labs/contribute/#ridge-relay) · [Report a reproducible problem](https://github.com/YHQT-code/hanziva-ridge-relay/issues/new?template=repro.yml)
 
 Code and game assets are distributed under the [MIT License](LICENSE).

@@ -7,8 +7,8 @@ const destination = process.argv[2]
   ? resolve(process.argv[2])
   : fileURLToPath(new URL('dist/ridge-relay.html', root));
 
-const [markup, css, app, engine, card, license] = await Promise.all(
-  ['index.html', 'styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'LICENSE']
+const [markup, css, app, engine, card, locale, license] = await Promise.all(
+  ['index.html', 'styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'src/locale.mjs', 'LICENSE']
     .map((name) => readFile(new URL(name, root), 'utf8')),
 );
 
@@ -24,7 +24,8 @@ function asModuleUrl(code) {
 }
 
 const withEngine = replaceOne(app, /(['"])\.\/puzzle\.mjs\1/g, () => asModuleUrl(engine));
-const inlinedApp = replaceOne(withEngine, /(['"])\.\/card\.mjs\1/g, () => asModuleUrl(card));
+const withCard = replaceOne(withEngine, /(['"])\.\/card\.mjs\1/g, () => asModuleUrl(card));
+const inlinedApp = replaceOne(withCard, /(['"])\.\/locale\.mjs\1/g, () => asModuleUrl(locale));
 const safeScript = inlinedApp.replace(/<\/script/gi, '<\\/script');
 const withStyle = replaceOne(markup, /<link\b[^>]*\bhref=['"](?:\.\/)?styles\.css['"][^>]*>/gi,
   () => `<style>\n${css}\n</style>`);

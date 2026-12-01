@@ -1,0 +1,42 @@
+name: Reproduce a Ridge Relay bug
+description: Report a puzzle, keyboard, sharing, or embed issue that others can reproduce.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Use the [practice board](https://yhqt-code.github.io/hanziva-ridge-relay/?day=practice) if it reproduces the problem, and share only the moves needed to show it. Remove private details from screenshots or links.
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the live, offline, or embedded edition, a release tag or commit if known, and the browser version and OS.
+      placeholder: Live embed, Firefox 140, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give the daily puzzle’s UTC date or say Practice. Include a public board link if available and list the keys, taps, or actions that reveal the issue.
+      placeholder: Open Practice, focus the first editable tile, then press the right arrow twice.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the affected tile or control and any visible error text.
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Optional synthetic reproduction
+      description: A minimal embed snippet or a cropped screenshot is useful. Leave out private site addresses and personal information.
