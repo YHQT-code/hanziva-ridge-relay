@@ -45,9 +45,57 @@ export const chineseLabels = {
   fullGame: '打开完整版',
 };
 
+export const spanishLabels = {
+  pageTitle: 'Ridge Relay · Reto diario de rutas',
+  skip: 'Saltar al tablero',
+  homeLabel: 'Inicio de Ridge Relay',
+  brand: 'RIDGE RELAY',
+  modeLabel: 'Modo de juego e idioma',
+  daily: 'Diario',
+  practice: 'Práctica',
+  title: 'Cruza la cresta',
+  intro: 'Lleva la señal desde la base hasta la cima. Solo una ruta cumple todas las reglas.',
+  previous: 'Día anterior',
+  next: 'Día siguiente',
+  boardTitle: 'Mapa de la ruta',
+  rowHeading: 'FILA',
+  countHeading: 'TOTAL',
+  quotaLabel: 'Recuento de casillas de la ruta por fila',
+  boardHelp: 'Elige una casilla por columna. Usa las flechas para moverte por el tablero y pulsa Intro o Espacio para seleccionar o quitar una casilla. La base, la cima y las torres de señal son puntos fijos.',
+  legendLabel: 'Leyenda del mapa',
+  base: 'Base',
+  tower: 'Torre de señal',
+  finish: 'Cima',
+  rock: 'Roca',
+  check: 'Comprobar ruta',
+  reset: 'Reiniciar ruta',
+  challenge: 'Copiar enlace del reto',
+  challengeFallback: 'Copia este enlace del reto',
+  helpLabel: 'Ayuda del juego',
+  rules: 'Cómo cruzar',
+  move: 'Avanza hacia el este',
+  moveHelp: 'Elige una casilla por columna. En cada paso puedes seguir en la misma fila, subir una o bajar una.',
+  signal: 'Pasa por los puntos fijos',
+  signalHelp: 'Pasa por la base, la cima y todas las torres de señal. No puedes pasar por las rocas.',
+  counts: 'Respeta el total de cada fila',
+  countsHelp: 'El primer número indica cuántas casillas has seleccionado. El segundo es el total que debes alcanzar.',
+  signalDelivered: 'Señal entregada',
+  share: 'Copiar resultado',
+  shareImage: 'Descargar PNG en inglés',
+  copyFallback: 'Copia este resultado',
+  archive: 'Retos recientes',
+  archiveNote: 'El navegador guarda los días resueltos. La racha cuenta días UTC consecutivos hasta hoy o ayer.',
+  newPuzzle: 'Nuevo reto diario a medianoche UTC.',
+  weekly: 'Reto semanal',
+  embed: 'Insertar este reto',
+  source: 'Código fuente en GitHub',
+  fullGame: 'Abrir el juego completo',
+};
+
 export const localeCopy = {
   en: {
     tag: 'en',
+    languageName: 'English',
     dateTag: 'en-GB',
     landmarks: { base: 'Base', tower: 'Signal tower', finish: 'Summit', rock: 'Rock' },
     tileLabel: (coordinate, name, current, target) => `${coordinate} · ${name} · row ${current} of ${target}`,
@@ -76,6 +124,8 @@ export const localeCopy = {
   },
   zh: {
     tag: 'zh-CN',
+    languageName: '中文',
+    routeIssue: chineseRouteIssue,
     dateTag: 'zh-CN',
     landmarks: { base: '起点', tower: '信号塔', finish: '山顶', rock: '岩石' },
     tileLabel: (coordinate, name, current, target) => `${coordinate} · ${name} · 此行已选 ${current} 格，目标 ${target} 格`,
@@ -102,6 +152,36 @@ export const localeCopy = {
     imageError: '无法生成成绩图，可以改为复制文字成绩。',
     loadError: '谜题未能打开，请刷新页面重试。',
   },
+  es: {
+    tag: 'es',
+    languageName: 'Español',
+    routeIssue: spanishRouteIssue,
+    dateTag: 'es',
+    landmarks: { base: 'Base', tower: 'Torre de señal', finish: 'Cima', rock: 'Roca' },
+    tileLabel: (coordinate, name, current, target) => `${coordinate} · ${name} · fila con ${current} de ${target} casillas`,
+    rowLabel: (row, current, target) => `Fila ${row} · ${current} de ${target} casillas de la ruta`,
+    progress: (placed, size) => `${placed} / ${size} casillas`,
+    locked: 'Columna bloqueada',
+    choose: 'Elegir casilla',
+    result: checks => `Resuelto en ${checks} ${checks === 1 ? 'comprobación' : 'comprobaciones'}.`,
+    shareTitle: id => id === 'practice' ? 'Ridge Relay · Práctica' : `Ridge Relay · ${id} UTC`,
+    streak: count => `Racha de ${count} ${count === 1 ? 'día' : 'días'}`,
+    solved: 'Resuelto',
+    practiceMap: 'Mapa de práctica',
+    schedule: day => `${day} UTC`,
+    practiceLabel: 'RUTA DE PRÁCTICA',
+    dailyLabel: 'RETO DIARIO DE RUTAS',
+    victory: 'Has llevado la señal hasta la cima.',
+    incomplete: 'Elige una casilla en cada columna.',
+    needsChange: 'Ajusta estos puntos de la ruta.',
+    invalidDate: 'El reto de esa fecha no está disponible. Se muestra el de hoy.',
+    reset: 'Ruta reiniciada. Los puntos fijos se mantienen.',
+    challengeCopied: 'Enlace del reto copiado.',
+    copied: 'Resultado copiado.',
+    imageSaved: 'PNG del resultado en inglés descargado.',
+    imageError: 'No se pudo crear la imagen. Puedes copiar el resultado en texto.',
+    loadError: 'No se pudo abrir el tablero. Recarga la página.',
+  },
 };
 
 const chineseIssues = {
@@ -118,4 +198,20 @@ const chineseIssues = {
 
 export function chineseRouteIssue(key, fallback, ...values) {
   return chineseIssues[key]?.(...values) ?? fallback;
+}
+
+const spanishIssues = {
+  routeLength: size => `Elige una casilla en cada una de las ${size} columnas.`,
+  empty: column => `Falta elegir una casilla en la columna ${column}.`,
+  invalidRow: column => `Elige una fila válida en la columna ${column}.`,
+  start: () => 'La ruta debe salir de la base.',
+  finish: () => 'La ruta debe llegar a la cima.',
+  tower: column => `La ruta debe pasar por la torre de señal de la columna ${column}.`,
+  blocked: column => `Has elegido una roca en la columna ${column}.`,
+  jump: (fromColumn, toColumn) => `Entre las columnas ${fromColumn} y ${toColumn} solo puedes subir o bajar una fila.`,
+  quota: (row, target, selected) => `La fila ${row} requiere ${target} casillas y has elegido ${selected}.`,
+};
+
+function spanishRouteIssue(key, fallback, ...values) {
+  return spanishIssues[key]?.(...values) ?? fallback;
 }

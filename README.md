@@ -4,7 +4,9 @@ Plot one route across a six-column mountain ridge. Each step can stay level, ris
 
 每天一张 6×6 山脊谜题。每列选一格，相邻两列高度最多差一格，绕开岩石、经过信号塔，并满足每行的格数线索。
 
-[Play today's puzzle](https://yhqt-code.github.io/hanziva-ridge-relay/) · [直接玩中文版](https://yhqt-code.github.io/hanziva-ridge-relay/?lang=zh) · [中文玩法](https://yhqt-code.github.io/hanziva-ridge-relay/zh/)
+Elige una casilla por columna, pasa por la torre de señales y cruza la cresta sin pisar las rocas.
+
+[Play today's puzzle](https://yhqt-code.github.io/hanziva-ridge-relay/) · [直接玩中文版](https://yhqt-code.github.io/hanziva-ridge-relay/?lang=zh) · [中文玩法](https://yhqt-code.github.io/hanziva-ridge-relay/zh/) · [Jugar en español](https://yhqt-code.github.io/hanziva-ridge-relay/?lang=es) · [Reglas en español](https://yhqt-code.github.io/hanziva-ridge-relay/es/)
 
 ## Play
 
@@ -12,7 +14,7 @@ Plot one route across a six-column mountain ridge. Each step can stay level, ris
 - Tap or select a tile in each column. The gates and tower are fixed. Check the row totals while adjusting your route.
 - Use **Copy challenge link** to send the open board before or after solving. The link opens the same puzzle in the selected language and shares none of your progress.
 - Try the practice board to learn the rules. After solving, copy a result or download a PNG that shows the date and check count. Both sharing options keep the route hidden.
-- Switch between English and Simplified Chinese in the game. The game, puzzle history, and text share use the selected language. The PNG card uses English.
+- Choose English, Simplified Chinese, or Spanish in the game. The game, puzzle history, and text share use the selected language. The PNG card uses English.
 
 Completed days and the streak stay in the current browser. A daily solve adds that UTC date to the streak. Practice boards do not count.
 
@@ -20,7 +22,7 @@ Ridge Relay runs in the browser and uses no game server or accounts. The release
 
 ## Play a weekly challenge
 
-The weekly page groups seven daily boards on a Monday-to-Sunday UTC schedule. A dated week link opens the same challenge for friends, in English or Simplified Chinese. Board completion is read from the current browser. [Open the weekly challenge](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/) · [每周挑战](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/?lang=zh)
+The weekly page groups seven daily boards on a Monday-to-Sunday UTC schedule. A dated week link opens the same challenge for friends, in English, Simplified Chinese, or Spanish. Board completion is read from the current browser. [Open the weekly challenge](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/) · [每周挑战](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/?lang=zh) · [Reto semanal](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/?lang=es)
 
 ## Install the browser game
 
@@ -28,7 +30,7 @@ Open the hosted game once while connected. In a browser that supports web app in
 
 ## Embed the puzzle on your site
 
-Use the embed builder to preview the compact board and copy an iframe snippet. Show the current UTC puzzle or keep your article linked to a specific published day. Your site must support HTML iframes. [Ridge Relay embed builder](https://yhqt-code.github.io/hanziva-ridge-relay/embed/)
+Use the embed builder to preview the compact board and copy an iframe snippet. Show the current UTC puzzle or keep your article linked to a specific published day. Choose the language before copying the iframe. Your site must support HTML iframes. [Ridge Relay embed builder](https://yhqt-code.github.io/hanziva-ridge-relay/embed/)
 
 ## Run from source
 

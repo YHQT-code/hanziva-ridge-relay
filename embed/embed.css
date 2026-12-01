@@ -18,7 +18,7 @@
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-button, input, textarea { color: inherit; font: inherit; }
+button, input, select, textarea { color: inherit; font: inherit; }
 
 .frame { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 .bar { background: #212b25; color: var(--panel); }
@@ -38,7 +38,7 @@ h2 { margin: 0; font-size: 1.7rem; line-height: 1.1; }
 .panel { min-width: 0; border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
 .config { padding: clamp(1rem, 3vw, 1.35rem); }
 .choices { margin: 1rem 0 0; padding: 0; border: 0; }
-.choices legend, .date-field label, .snippet label { margin-bottom: .4rem; font-size: .88rem; font-weight: 700; }
+.choices legend, .config label[for] { margin-bottom: .4rem; font-size: .88rem; font-weight: 700; }
 .mode { display: flex; align-items: flex-start; gap: .65rem; min-height: 3.4rem; padding: .65rem; border: 1px solid var(--border); border-radius: .35rem; cursor: pointer; }
 .mode + .mode { margin-top: .4rem; }
 .mode:has(:checked) { border-color: #788a67; background: #edf0e3; }
@@ -46,9 +46,9 @@ h2 { margin: 0; font-size: 1.7rem; line-height: 1.1; }
 .mode strong, .mode small { display: block; }
 .mode small, .help { color: var(--muted); font-size: .83rem; }
 
-.date-field, .snippet { margin-top: 1rem; }
-.date-field label, .snippet label { display: block; }
-.date-field input { min-width: 0; width: 100%; min-height: 2.75rem; border: 1px solid var(--border); border-radius: .3rem; background: #fff; padding: .4rem .55rem; }
+.date-field, .language-field, .snippet { margin-top: 1rem; }
+.config label[for] { display: block; }
+.date-field input, .language-field select { min-width: 0; width: 100%; min-height: 2.75rem; border: 1px solid var(--border); border-radius: .3rem; background: #fff; padding: .4rem .55rem; }
 .error { margin: .35rem 0 0; color: #882b1c; font-size: .85rem; }
 textarea { display: block; width: 100%; padding: .65rem; border: 1px solid var(--border); border-radius: .3rem; background: #f8f3e8; font: .78rem/1.45 var(--mono); resize: vertical; }
 button { min-height: 2.75rem; margin-top: .65rem; border: 1px solid var(--green); border-radius: .35rem; background: var(--green); color: white; cursor: pointer; font-weight: 700; padding-inline: .9rem; }

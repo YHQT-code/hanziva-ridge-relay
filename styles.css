@@ -59,7 +59,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .modes a { min-height: 44px; display: grid; place-items: center; padding: .35rem .8rem; font-size: .8rem; text-decoration: none; border-bottom: 2px solid transparent; }
 .modes a:hover { color: #f2c19e; }
 .modes a[aria-current] { color: #f6cba8; border-color: #f1bf93; }
-#language-link { min-width: 44px; white-space: nowrap; }
+.language-link, #language-link { min-width: 44px; white-space: nowrap; }
 .site-header :focus-visible { outline-color: #efc2a2; }
 
 .intro { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: clamp(1.4rem, 3vw, 2rem) 0 1.3rem; }
@@ -202,9 +202,17 @@ a { color: inherit; text-underline-offset: .2em; }
   .shell { width: calc(100% - 24px); }
   .brand { gap: .35rem; letter-spacing: .07em; white-space: nowrap; }
   .modes a { min-width: 44px; padding-inline: .48rem; }
+  .game-header .header-inner { flex-wrap: wrap; }
+  .game-header .brand { font-size: .7rem; letter-spacing: .04em; }
+  .game-header .brand-mark { display: none; }
+  .game-header .modes a { padding-inline: .3rem; }
   .intro { align-items: start; flex-direction: column; gap: .55rem; margin-bottom: .9rem; }
   .intro-copy { margin-top: .45rem; }
-  .date-stamp { padding: .28rem .42rem; }
+  .date-controls:not([data-practice]) {
+    max-width: 100%;
+    grid-template-columns: 2.75rem minmax(0, max-content) 2.75rem;
+  }
+  .date-stamp { min-width: 0; padding: .28rem .42rem; }
   .board-panel { padding: .65rem .48rem .9rem; }
   .panel-heading { padding: 0 .22rem; }
   .board-layout { gap: .25rem; }

@@ -23,6 +23,8 @@
   .week-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 510px) {
+  .weekly-header .header-inner, .weekly-header .modes { flex-wrap: wrap; }
+  .weekly-header .brand { min-height: 44px; }
   .week-days { grid-template-columns: 1fr; }
   .week-day > :is(a, div) { display: grid; grid-template-columns: minmax(3.2rem, .65fr) minmax(4rem, 1fr) minmax(5.4rem, 1.25fr); align-items: center; min-height: 44px; }
   .week-state { text-align: end; }

@@ -25,7 +25,7 @@
 </head>
 <body>
   <a class="skip-link" href="#board-title" data-copy="skip">Skip to puzzle</a>
-  <header class="site-header">
+  <header class="site-header game-header">
     <div class="shell header-inner">
       <a class="brand" href="./" id="home-link" aria-label="Ridge Relay home" data-label="homeLabel">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
@@ -34,7 +34,8 @@
       <nav class="modes" aria-label="Puzzle mode and language" data-label="modeLabel">
         <a id="daily-link" href="./" aria-current="page" data-copy="daily">Daily</a>
         <a id="practice-link" href="?day=practice" data-copy="practice">Practice</a>
-        <a id="language-link" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="language-link" id="language-link" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="language-link" id="alternate-language-link" href="?lang=es" lang="es" hreflang="es">Español</a>
       </nav>
     </div>
   </header>
@@ -121,7 +122,7 @@
       </aside>
     </div>
     <p id="initial-error" class="error" role="alert" hidden></p>
-    <noscript><p class="error">Enable JavaScript to play Ridge Relay. <span lang="zh-CN">请启用 JavaScript 来玩《山脊接力》。</span></p></noscript>
+    <noscript><p class="error">Enable JavaScript to play Ridge Relay. <span lang="zh-CN">请启用 JavaScript 来玩《山脊接力》。</span> <span lang="es">Activa JavaScript para jugar a Ridge Relay.</span></p></noscript>
   </main>
 
   <footer class="shell footer">
@@ -129,7 +130,7 @@
     <p data-copy="newPuzzle">New daily puzzle at midnight UTC.</p>
     <div class="footer-links">
       <a id="weekly-link" href="https://yhqt-code.github.io/hanziva-ridge-relay/weekly/" data-copy="weekly">Weekly challenge</a>
-      <a href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/" data-copy="embed">Embed this puzzle</a>
+      <a id="embed-link" href="https://yhqt-code.github.io/hanziva-ridge-relay/embed/" data-copy="embed">Embed this puzzle</a>
       <a href="https://github.com/YHQT-code/hanziva-ridge-relay" data-copy="source">Source on GitHub</a>
     </div>
     <a id="full-game-link" target="_blank" rel="noopener noreferrer" hidden><span data-copy="fullGame">Open full game</span> <span aria-hidden="true">↗</span></a>

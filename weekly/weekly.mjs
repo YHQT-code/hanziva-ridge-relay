@@ -2,20 +2,18 @@ import { checkRoute, createPuzzle, dayKey, parsePuzzleId } from '../src/puzzle.m
 
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(window.location.search);
-const language = params.get('lang') === 'zh' ? 'zh' : 'en';
 const requestedWeek = params.get('week');
 const publicWeekly = document.querySelector('link[rel=canonical]').href;
 const completionPrefix = 'ridge-relay:v1:completed:';
-const fullDate = new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
-const shortDate = new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-GB', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const weekDay = new Intl.DateTimeFormat(language === 'zh' ? 'zh-CN' : 'en-GB', { weekday: 'short', timeZone: 'UTC' });
-const copy = {
+const locales = {
   en: {
+    tag: 'en', dateTag: 'en-GB', name: 'English',
     play: 'Play puzzle', today: 'Play today', locked: 'Opens at 00:00 UTC', solved: 'Solved · replay',
     invalid: 'That week is unavailable. This week is shown instead.', copied: 'Week link copied.',
     progress: count => `${count} of 7 solved in this browser`,
   },
   zh: {
+    tag: 'zh-CN', dateTag: 'zh-CN', name: '中文', pageTitle: '山脊接力 · 每周挑战',
     skip: '跳到每周挑战', brand: '山脊接力', daily: '每日谜题', title: '每周挑战',
     intro: '挑战同一周的七道路线谜题。每道题在当天协调世界时（UTC）零点开放。',
     languageNav: '游戏和语言', weekNav: '选择一周', previous: '上一周', next: '下一周',
@@ -24,7 +22,26 @@ const copy = {
     invalid: '无法打开所选周，已显示本周谜题。', copied: '已复制每周挑战链接。',
     progress: count => `此浏览器已完成 ${count}／7 题`,
   },
-}[language];
+  es: {
+    tag: 'es', dateTag: 'es', name: 'Español', pageTitle: 'Ridge Relay · Reto semanal',
+    skip: 'Ir al reto semanal', brand: 'RIDGE RELAY', daily: 'Juego diario', title: 'Reto semanal',
+    intro: 'Resuelve siete retos de rutas de la misma semana. Cada día se abre un tablero a las 00:00 UTC.',
+    languageNav: 'Juego e idioma', weekNav: 'Elige una semana', previous: 'Semana anterior', next: 'Semana siguiente',
+    copy: 'Copiar enlace de la semana', current: 'Esta semana', manual: 'Selecciona y copia el enlace de la semana',
+    source: 'Código fuente en GitHub', play: 'Jugar el reto', today: 'Jugar el reto de hoy',
+    locked: 'Se abre a las 00:00 UTC', solved: 'Resuelto · Volver a jugar',
+    invalid: 'Esa semana no está disponible. Se muestra la semana actual.', copied: 'Enlace de la semana copiado.',
+    progress: count => `Has resuelto ${count} de 7 retos en este navegador`,
+  },
+};
+const requestedLanguage = params.get('lang');
+const language = Object.hasOwn(locales, requestedLanguage) ? requestedLanguage : 'en';
+const copy = locales[language];
+const languageTargets = Object.keys(locales).filter(locale => locale !== language);
+const languageLinks = ['language-link', 'alternate-language-link'];
+const fullDate = new Intl.DateTimeFormat(copy.dateTag, { dateStyle: 'long', timeZone: 'UTC' });
+const shortDate = new Intl.DateTimeFormat(copy.dateTag, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const weekDay = new Intl.DateTimeFormat(copy.dateTag, { weekday: 'short', timeZone: 'UTC' });
 
 function dateFor(day) {
   return new Date(`${day}T00:00:00Z`);
@@ -45,7 +62,7 @@ function buildUrl(base, locale, key, value) {
   url.search = '';
   url.hash = '';
   if (value) url.searchParams.set(key, value);
-  if (locale === 'zh') url.searchParams.set('lang', 'zh');
+  if (locale !== 'en') url.searchParams.set('lang', locale);
   return url.href;
 }
 
@@ -113,7 +130,7 @@ function render() {
   byId('week-days').replaceChildren(...days.map((day, index) => buildDay(day, today, solved[index])));
   setWeekLink('previous-week', shiftDay(week, -7));
   setWeekLink('next-week', week < currentWeek ? shiftDay(week, 7) : null);
-  setWeekLink('language-link', week, language === 'zh' ? 'en' : 'zh');
+  for (const [index, id] of languageLinks.entries()) setWeekLink(id, week, languageTargets[index]);
   const currentLink = byId('current-week');
   currentLink.hidden = week === currentWeek;
   currentLink.href = buildUrl('./', language);
@@ -124,17 +141,20 @@ function render() {
   if (Number.isFinite(nextDay.getTime())) refresh = window.setTimeout(render, Math.max(1, nextDay - Date.now()));
 }
 
-if (language === 'zh') {
-  document.documentElement.lang = 'zh-CN';
-  document.title = '山脊接力 · 每周挑战';
+if (language !== 'en') {
+  document.documentElement.lang = copy.tag;
+  document.title = copy.pageTitle;
   byId('chinese-intro').hidden = true;
   for (const node of document.querySelectorAll('[data-copy]')) node.textContent = copy[node.dataset.copy];
   for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', copy[node.dataset.label]);
-  const switcher = byId('language-link');
-  switcher.textContent = 'English';
-  switcher.lang = 'en';
-  switcher.hreflang = 'en';
-  for (const id of ['home-link', 'daily-link']) byId(id).href = buildUrl('../', 'zh');
+  for (const id of ['home-link', 'daily-link']) byId(id).href = buildUrl('../', language);
+}
+for (const [index, id] of languageLinks.entries()) {
+  const switcher = byId(id);
+  const target = locales[languageTargets[index]];
+  switcher.textContent = target.name;
+  switcher.lang = target.tag;
+  switcher.hreflang = target.tag;
 }
 
 byId('copy-week').addEventListener('click', async () => {

@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 // Bump the version whenever the HTML or any listed asset changes.
-const version = '3';
+const version = '4';
 const cachePrefix = `ridge-relay-pwa:${scope.pathname}:`;
 const cacheName = `${cachePrefix}${version}`;
 const indexUrl = new URL('index.html', scope).href;

@@ -1,6 +1,6 @@
 import { SIZE, checkRoute, createPuzzle, dayKey, parsePuzzleId } from './puzzle.mjs';
 import { createResultCard } from './card.mjs';
-import { chineseLabels, chineseRouteIssue, localeCopy } from './locale.mjs';
+import { chineseLabels, localeCopy, spanishLabels } from './locale.mjs';
 
 const rowNames = 'ABCDEF';
 const publicPuzzle = 'https://yhqt-code.github.io/hanziva-ridge-relay/';
@@ -13,6 +13,8 @@ const resultShare = byId('signal-panel');
 const embedded = new URL(window.location.href).searchParams.get('embed') === '1';
 const staticText = [...document.querySelectorAll('[data-copy]')].map(node => [node, node.textContent]);
 const staticLabels = [...document.querySelectorAll('[data-label]')].map(node => [node, node.getAttribute('aria-label')]);
+const translatedLabels = { zh: chineseLabels, es: spanishLabels };
+const languageLinks = ['language-link', 'alternate-language-link'].map(byId).filter(Boolean);
 
 if (embedded) {
   document.documentElement.setAttribute('data-embed', '');
@@ -37,15 +39,16 @@ function setLanguage(nextLanguage) {
   if (nextLanguage === language) return false;
   language = nextLanguage;
   copy = localeCopy[language];
+  const labels = translatedLabels[language];
   document.documentElement.lang = copy.tag;
   dateLabel = new Intl.DateTimeFormat(copy.dateTag, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   });
   for (const [node, english] of staticText) {
-    node.textContent = language === 'zh' ? chineseLabels[node.dataset.copy] : english;
+    node.textContent = labels?.[node.dataset.copy] ?? english;
   }
   for (const [node, english] of staticLabels) {
-    const label = language === 'zh' ? chineseLabels[node.dataset.label] : english;
+    const label = labels?.[node.dataset.label] ?? english;
     node.setAttribute('aria-label', label);
     if (node.hasAttribute('title')) node.title = label;
   }
@@ -281,7 +284,7 @@ function urlFor(id, source, targetLanguage = language) {
   url.hash = '';
   if (source === undefined && embedded) url.searchParams.set('embed', '1');
   if (id) url.searchParams.set('day', id);
-  if (targetLanguage === 'zh') url.searchParams.set('lang', 'zh');
+  if (targetLanguage !== 'en') url.searchParams.set('lang', targetLanguage);
   return url;
 }
 
@@ -357,18 +360,22 @@ function loadPuzzle(id, today, invalidDate, preserveProgress) {
   byId('home-link').href = urlFor(null).href;
   byId('daily-link').href = urlFor(null).href;
   byId('practice-link').href = urlFor('practice').href;
-  const weeklyLink = byId('weekly-link');
-  if (weeklyLink) {
-    const base = window.location.protocol === 'file:' ? publicPuzzle : window.location.href;
-    weeklyLink.href = urlFor(null, new URL('weekly/', base), language).href;
-  }
-  const languageLink = byId('language-link');
-  const target = language === 'zh' ? 'en' : 'zh';
+  const base = window.location.protocol === 'file:' ? publicPuzzle : window.location.href;
   const pinnedDay = new URL(window.location.href).searchParams.has('day') ? id : null;
-  languageLink.href = urlFor(pinnedDay, undefined, target).href;
-  languageLink.lang = localeCopy[target].tag;
-  languageLink.hreflang = localeCopy[target].tag;
-  languageLink.textContent = target === 'en' ? 'English' : '中文';
+  const weeklyLink = byId('weekly-link');
+  if (weeklyLink) weeklyLink.href = urlFor(null, new URL('weekly/', base)).href;
+  const embedLink = byId('embed-link');
+  if (embedLink) embedLink.href = urlFor(practice ? null : pinnedDay, new URL('embed/', base)).href;
+
+  const otherLanguages = Object.keys(localeCopy).filter(code => code !== language);
+  for (const [index, link] of languageLinks.entries()) {
+    const target = otherLanguages[index];
+    const targetCopy = localeCopy[target];
+    link.href = urlFor(pinnedDay, undefined, target).href;
+    link.lang = targetCopy.tag;
+    link.hreflang = targetCopy.tag;
+    link.textContent = targetCopy.languageName;
+  }
   if (embedded) {
     const fullGame = byId('full-game-link');
     fullGame.href = urlFor(id, window.location.href).href;
@@ -385,7 +392,8 @@ function loadPuzzle(id, today, invalidDate, preserveProgress) {
 
 function readLocation() {
   const params = new URL(window.location.href).searchParams;
-  const languageChanged = setLanguage(params.get('lang') === 'zh' ? 'zh' : 'en');
+  const requestedLanguage = params.get('lang');
+  const languageChanged = setLanguage(Object.hasOwn(localeCopy, requestedLanguage) ? requestedLanguage : 'en');
   const day = params.get('day');
   const today = dayKey();
   const id = parsePuzzleId(day);
@@ -403,7 +411,7 @@ function switchPuzzle(event, link = event.currentTarget) {
   }
   event.preventDefault();
   readLocation();
-  (link.id === 'language-link' ? link : byId('board-title')).focus();
+  (languageLinks.includes(link) ? link : byId('board-title')).focus();
 }
 
 function resultText() {
@@ -450,7 +458,7 @@ terrain.addEventListener('keydown', event => {
 
 byId('check').addEventListener('click', () => {
   if (solved) return;
-  const result = checkRoute(puzzle, route, language === 'zh' ? chineseRouteIssue : undefined);
+  const result = checkRoute(puzzle, route, copy.routeIssue);
   if (!result.complete) {
     feedback(copy.incomplete, '', result.issues);
     return;
@@ -520,9 +528,10 @@ byId('share-image').addEventListener('click', async event => {
   }
 });
 
-for (const id of ['home-link', 'daily-link', 'practice-link', 'language-link', 'previous-day', 'next-day']) {
+for (const id of ['home-link', 'daily-link', 'practice-link', 'previous-day', 'next-day']) {
   byId(id).addEventListener('click', switchPuzzle);
 }
+for (const link of languageLinks) link.addEventListener('click', switchPuzzle);
 byId('archive-days').addEventListener('click', event => {
   switchPuzzle(event, event.target.closest('a'));
 });
