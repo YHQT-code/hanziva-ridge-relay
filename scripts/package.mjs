@@ -7,8 +7,8 @@ const destination = process.argv[2]
   ? resolve(process.argv[2])
   : fileURLToPath(new URL('dist/ridge-relay.html', root));
 
-const [markup, css, app, engine, license] = await Promise.all(
-  ['index.html', 'styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'LICENSE']
+const [markup, css, app, engine, card, license] = await Promise.all(
+  ['index.html', 'styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'LICENSE']
     .map((name) => readFile(new URL(name, root), 'utf8')),
 );
 
@@ -19,8 +19,12 @@ function replaceOne(source, pattern, replacement) {
   return source.replace(pattern, replacement);
 }
 
-const engineUrl = `data:text/javascript;base64,${Buffer.from(engine).toString('base64')}`;
-const inlinedApp = replaceOne(app, /(['"])\.\/puzzle\.mjs\1/g, () => JSON.stringify(engineUrl));
+function asModuleUrl(code) {
+  return JSON.stringify(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+}
+
+const withEngine = replaceOne(app, /(['"])\.\/puzzle\.mjs\1/g, () => asModuleUrl(engine));
+const inlinedApp = replaceOne(withEngine, /(['"])\.\/card\.mjs\1/g, () => asModuleUrl(card));
 const safeScript = inlinedApp.replace(/<\/script/gi, '<\\/script');
 const withStyle = replaceOne(markup, /<link\b[^>]*\bhref=['"](?:\.\/)?styles\.css['"][^>]*>/gi,
   () => `<style>\n${css}\n</style>`);

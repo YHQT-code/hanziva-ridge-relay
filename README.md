@@ -8,9 +8,11 @@ Plot one route across a six-column mountain ridge. Each step can stay level, ris
 
 ## Play
 
-- The daily board changes at midnight UTC. A `?day=YYYY-MM-DD` link opens that specific board.
+- The daily board changes at midnight UTC. The recent archive shows the last 14 days. A `?day=YYYY-MM-DD` link opens that board once its date has arrived.
 - Tap or select a tile in each column. The gates and tower are fixed. Check the row totals while adjusting your route.
-- Try the practice board to learn the rules. After solving, copy a result that shares the date and board link while keeping the route hidden.
+- Try the practice board to learn the rules. After solving, copy a result or download a PNG that shows the date and check count. Both sharing options keep the route hidden.
+
+Completed days and the streak stay in the current browser. A daily solve adds that UTC date to the streak. Practice boards do not count.
 
 Ridge Relay runs in the browser and uses no game server or accounts. The release page provides a single HTML file that can be opened offline.
 
