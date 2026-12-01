@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A daily route puzzle. Connect Base to Summit across six columns, visit the signal tower, and match the route count in each row.">
+  <meta name="theme-color" content="#232d27">
+  <meta property="og:title" content="HANZIVA Ridge Relay · Daily route puzzle">
+  <meta property="og:description" content="Six columns. A blocked ridge. Can you find the one route that carries the signal to the summit?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-ridge-relay/">
+  <meta property="og:image" content="https://yhqt-code.github.io/hanziva-ridge-relay/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The six-column Ridge Relay board with numbered tiles per row and a signal tower.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-ridge-relay/">
+  <title>HANZIVA Ridge Relay · Daily Route Puzzle</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board-title">Skip to puzzle</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" id="home-link" aria-label="Ridge Relay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>RIDGE RELAY</span>
+      </a>
+      <nav class="modes" aria-label="Puzzle mode">
+        <a id="daily-link" href="./" aria-current="page">Daily</a>
+        <a id="practice-link" href="?day=practice">Practice</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="main-title">
+      <div>
+        <p class="puzzle-label" id="puzzle-label">DAILY ROUTE PUZZLE</p>
+        <h1 id="main-title">Across the ridge</h1>
+        <p class="intro-copy">Bring the signal from Base to Summit. There’s one route through the terrain.</p>
+      </div>
+      <span class="date-stamp" id="date-stamp"></span>
+    </section>
+
+    <div class="workbench" id="workbench" hidden>
+      <section class="game" aria-labelledby="board-title">
+        <div class="panel board-panel">
+          <div class="panel-heading">
+            <h2 id="board-title" tabindex="-1">Route map</h2>
+            <span id="board-progress" class="progress"></span>
+          </div>
+          <div class="board-layout" id="board-layout">
+            <span class="column-guide" aria-hidden="true">ROW</span>
+            <div id="columns" class="columns" aria-hidden="true"></div>
+            <span class="column-guide quota-guide" aria-hidden="true">COUNT</span>
+            <div id="rows" class="rows" aria-hidden="true"></div>
+            <div class="terrain-window">
+              <div class="terrain" id="terrain" role="group" aria-labelledby="board-title" aria-describedby="board-help"></div>
+              <div id="route-lines" class="route-lines" aria-hidden="true"></div>
+            </div>
+            <div id="quotas" class="quotas" aria-label="Route tile counts by row"></div>
+          </div>
+          <p id="board-help" class="sr-only">Select one route tile per column. In the grid, use arrow keys to move and Enter or Space to select or clear a tile. Base, Summit, and signal towers are fixed.</p>
+          <ul class="legend" aria-label="Map legend">
+            <li><span class="tile-mark mark-base" aria-hidden="true"></span>Base</li>
+            <li><span class="tile-mark mark-tower" aria-hidden="true"></span>Tower</li>
+            <li><span class="tile-mark mark-finish" aria-hidden="true"></span>Summit</li>
+            <li><span class="tile-mark mark-rock" aria-hidden="true"></span>Rock</li>
+          </ul>
+          <div class="actions">
+            <button class="button button-primary" id="check" type="button">Check route</button>
+            <button class="button button-quiet" id="reset" type="button">Reset route</button>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="Puzzle help">
+        <section class="panel rules" aria-labelledby="rules-title">
+          <h2 id="rules-title">How to cross</h2>
+          <dl>
+            <div><dt>Move east</dt><dd>Pick one tile in each column. Each step stays level or moves one row up or down.</dd></div>
+            <div><dt>Keep the signal</dt><dd>Base, Summit, and any towers are locked into your route. Rocks are impassable.</dd></div>
+            <div><dt>Match the row counts</dt><dd>The first number is your current count. Match the target in every row.</dd></div>
+          </dl>
+        </section>
+        <section class="panel signal" id="signal-panel" aria-labelledby="signal-title" hidden>
+          <h2 id="signal-title">Signal delivered</h2>
+          <p id="result-summary"></p>
+          <button class="button button-share" id="share" type="button">Copy result</button>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+          <label id="copy-fallback" class="copy-fallback" hidden>Copy this result<textarea id="share-text" rows="4" readonly></textarea></label>
+        </section>
+      </aside>
+    </div>
+    <p id="initial-error" class="error" role="alert" hidden></p>
+    <noscript><p class="error">Enable JavaScript to play Ridge Relay.</p></noscript>
+  </main>
+
+  <footer class="shell footer">
+    <span>HANZIVA LABS</span>
+    <p>New daily puzzle at midnight UTC.</p>
+    <a href="https://github.com/YHQT-code/hanziva-ridge-relay">Source on GitHub</a>
+  </footer>
+</body>
+</html>
