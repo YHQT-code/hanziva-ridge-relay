@@ -7,8 +7,8 @@ const destination = process.argv[2]
   ? resolve(process.argv[2])
   : fileURLToPath(new URL('dist/ridge-relay.html', root));
 
-const [markup, css, app, engine, card, locale, license] = await Promise.all(
-  ['index.html', 'styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'src/locale.mjs', 'LICENSE']
+const [markup, css, app, engine, card, locale, qr, license, notices] = await Promise.all(
+  ['index.html', 'styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'src/locale.mjs', 'src/qr.mjs', 'LICENSE', 'THIRD-PARTY-NOTICES.md']
     .map((name) => readFile(new URL(name, root), 'utf8')),
 );
 
@@ -24,7 +24,9 @@ function asModuleUrl(code) {
 }
 
 const withEngine = replaceOne(app, /(['"])\.\/puzzle\.mjs\1/g, () => asModuleUrl(engine));
-const withCard = replaceOne(withEngine, /(['"])\.\/card\.mjs\1/g, () => asModuleUrl(card));
+const cardWithEngine = replaceOne(card, /(['"])\.\/puzzle\.mjs\1/g, () => asModuleUrl(engine));
+const inlinedCard = replaceOne(cardWithEngine, /(['"])\.\/qr\.mjs\1/g, () => asModuleUrl(qr));
+const withCard = replaceOne(withEngine, /(['"])\.\/card\.mjs\1/g, () => asModuleUrl(inlinedCard));
 const inlinedApp = replaceOne(withCard, /(['"])\.\/locale\.mjs\1/g, () => asModuleUrl(locale));
 const safeScript = inlinedApp.replace(/<\/script/gi, '<\\/script');
 const webInstallTags = [
@@ -40,5 +42,5 @@ const html = replaceOne(withStyle, /<script\b[^>]*\bsrc=['"](?:\.\/)?src\/app\.m
   () => `<script type="module">\n${safeScript}\n</script>`);
 
 await mkdir(dirname(destination), { recursive: true });
-await writeFile(destination, `${html.trimEnd()}\n<!--\n${license.trim()}\n-->\n`);
+await writeFile(destination, `${html.trimEnd()}\n<!--\n${license.trim()}\n\n${notices.trim()}\n-->\n`);
 console.log(destination);

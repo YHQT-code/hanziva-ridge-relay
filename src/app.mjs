@@ -10,6 +10,9 @@ const byId = id => document.getElementById(id);
 const terrain = byId('terrain');
 const challengeShare = byId('challenge-share');
 const resultShare = byId('signal-panel');
+const nativeChallengeButton = byId('native-challenge');
+const nativeResultButton = byId('native-result');
+const shareAttempts = new WeakMap();
 const embedded = new URL(window.location.href).searchParams.get('embed') === '1';
 const staticText = [...document.querySelectorAll('[data-copy]')].map(node => [node, node.textContent]);
 const staticLabels = [...document.querySelectorAll('[data-label]')].map(node => [node, node.getAttribute('aria-label')]);
@@ -234,6 +237,7 @@ function feedback(message, tone = '', issues = []) {
 function renderResult() {
   resultShare.hidden = !solved;
   clearShare(resultShare);
+  nativeResultButton.hidden = !solved || !canShareNative(shareData(copy.result(checks)));
   if (solved) {
     byId('result-summary').textContent = copy.result(checks);
     feedback(copy.victory, 'success');
@@ -386,6 +390,7 @@ function loadPuzzle(id, today, invalidDate, preserveProgress) {
   byId('workbench').hidden = false;
   byId('initial-error').hidden = true;
   clearShare(challengeShare);
+  nativeChallengeButton.hidden = !canShareNative(shareData(copy.shareInvite));
   feedback(invalidDate ? copy.invalidDate : '');
   renderResult();
 }
@@ -414,17 +419,38 @@ function switchPuzzle(event, link = event.currentTarget) {
   (languageLinks.includes(link) ? link : byId('board-title')).focus();
 }
 
+function shareData(text) {
+  return {
+    title: copy.shareTitle(puzzle.id),
+    text,
+    url: urlFor(puzzle.id, publicPuzzle).href,
+  };
+}
+
 function resultText() {
-  return `${copy.shareTitle(puzzle.id)}\n${copy.result(checks)}\n${urlFor(puzzle.id, publicPuzzle).href}`;
+  const { title, text, url } = shareData(copy.result(checks));
+  return `${title}\n${text}\n${url}`;
+}
+
+function canShareNative(data) {
+  if (embedded || typeof navigator.share !== 'function') return false;
+  try {
+    return typeof navigator.canShare !== 'function' || navigator.canShare(data);
+  } catch {
+    return false;
+  }
 }
 
 function clearShare(surface) {
+  const attempt = {};
+  shareAttempts.set(surface, attempt);
   surface.querySelector('.share-status').textContent = '';
   surface.querySelector('.copy-fallback').hidden = true;
+  return () => shareAttempts.get(surface) === attempt;
 }
 
-async function copyShare(surface, text, message, isCurrent) {
-  clearShare(surface);
+async function copyShare(surface, text, message) {
+  const isCurrent = clearShare(surface);
   try {
     await navigator.clipboard.writeText(text);
     if (isCurrent()) surface.querySelector('.share-status').textContent = message;
@@ -436,6 +462,17 @@ async function copyShare(surface, text, message, isCurrent) {
     fallback.hidden = false;
     field.focus();
     field.select();
+  }
+}
+
+async function nativeShare(surface, data, failureMessage) {
+  const isCurrent = clearShare(surface);
+  try {
+    await navigator.share(data);
+  } catch (error) {
+    if (isCurrent() && error?.name !== 'AbortError') {
+      surface.querySelector('.share-status').textContent = failureMessage;
+    }
   }
 }
 
@@ -484,19 +521,23 @@ byId('reset').addEventListener('click', () => {
   persist();
 });
 
+nativeChallengeButton.addEventListener('click', () => {
+  if (nativeChallengeButton.hidden) return;
+  nativeShare(challengeShare, shareData(copy.shareInvite), copy.nativeChallengeError);
+});
+
 byId('challenge').addEventListener('click', () => {
-  const current = puzzle;
-  const currentLanguage = language;
-  copyShare(challengeShare, urlFor(current.id, publicPuzzle).href, copy.challengeCopied,
-    () => puzzle === current && language === currentLanguage);
+  copyShare(challengeShare, urlFor(puzzle.id, publicPuzzle).href, copy.challengeCopied);
+});
+
+nativeResultButton.addEventListener('click', () => {
+  if (!solved || nativeResultButton.hidden) return;
+  nativeShare(resultShare, shareData(copy.result(checks)), copy.nativeResultError);
 });
 
 byId('share').addEventListener('click', () => {
   if (!solved) return;
-  const current = puzzle;
-  const currentLanguage = language;
-  copyShare(resultShare, resultText(), copy.copied,
-    () => puzzle === current && language === currentLanguage && solved);
+  copyShare(resultShare, resultText(), copy.copied);
 });
 
 byId('share-image').addEventListener('click', async event => {
@@ -504,14 +545,17 @@ byId('share-image').addEventListener('click', async event => {
   const button = event.currentTarget;
   const id = puzzle.id;
   const checkCount = checks;
+  const currentLanguage = language;
+  const isCurrent = clearShare(resultShare);
   button.disabled = true;
   try {
     const card = await createResultCard({
       dateLabel: byId('date-stamp').textContent,
       checkCount,
-      playUrl: urlFor(id, publicPuzzle, 'en').href,
+      playUrl: urlFor(id, publicPuzzle, currentLanguage).href,
+      language: currentLanguage,
     });
-    if (puzzle.id !== id || !solved || checks !== checkCount) return;
+    if (!isCurrent()) return;
     const imageUrl = URL.createObjectURL(card);
     const link = element('a');
     link.href = imageUrl;
@@ -522,7 +566,7 @@ byId('share-image').addEventListener('click', async event => {
     window.setTimeout(() => URL.revokeObjectURL(imageUrl), 10000);
     byId('share-status').textContent = copy.imageSaved;
   } catch {
-    if (puzzle.id === id && solved) byId('share-status').textContent = copy.imageError;
+    if (isCurrent()) byId('share-status').textContent = copy.imageError;
   } finally {
     button.disabled = false;
   }

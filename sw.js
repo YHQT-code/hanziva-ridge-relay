@@ -1,11 +1,11 @@
 const scope = new URL(self.registration.scope);
 // Bump the version whenever the HTML or any listed asset changes.
-const version = '4';
+const version = '5';
 const cachePrefix = `ridge-relay-pwa:${scope.pathname}:`;
 const cacheName = `${cachePrefix}${version}`;
 const indexUrl = new URL('index.html', scope).href;
 const offlinePath = `./__ridge_offline__/${version}/`;
-const gameAssets = ['styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'src/locale.mjs'];
+const gameAssets = ['styles.css', 'src/app.mjs', 'src/puzzle.mjs', 'src/card.mjs', 'src/locale.mjs', 'src/qr.mjs'];
 const installAssets = ['pwa.js', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/icon-512.png'];
 const offlineAssets = new Map(gameAssets.map((path) => [
   new URL(`${offlinePath}${path}`, scope).href,

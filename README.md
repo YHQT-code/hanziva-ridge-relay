@@ -12,9 +12,9 @@ Elige una casilla por columna, pasa por la torre de señales y cruza la cresta s
 
 - The daily board changes at midnight UTC. The recent archive shows the last 14 days. A `?day=YYYY-MM-DD` link opens that board once its date has arrived.
 - Tap or select a tile in each column. The gates and tower are fixed. Check the row totals while adjusting your route.
-- Use **Copy challenge link** to send the open board before or after solving. The link opens the same puzzle in the selected language and shares none of your progress.
-- Try the practice board to learn the rules. After solving, copy a result or download a PNG that shows the date and check count. Both sharing options keep the route hidden.
-- Choose English, Simplified Chinese, or Spanish in the game. The game, puzzle history, and text share use the selected language. The PNG card uses English.
+- Use **Share challenge** on supported devices, or **Copy challenge link**, to invite someone to the same dated board in the selected language.
+- After solving, share or copy a result that keeps your route hidden. Download a PNG to share the date, your check count, and a QR code that opens the same board.
+- Choose English, Simplified Chinese, or Spanish for the game and shareable results.
 
 Completed days and the streak stay in the current browser. A daily solve adds that UTC date to the streak. Practice boards do not count.
 
@@ -49,4 +49,4 @@ When changing the web app HTML or any asset listed in `sw.js`, bump that file’
 
 [Try the keyboard reproduction task](https://yhqt-code.github.io/hanziva-labs/contribute/#ridge-relay) · [Report a reproducible problem](https://github.com/YHQT-code/hanziva-ridge-relay/issues/new?template=repro.yml)
 
-Code and game assets are distributed under the [MIT License](LICENSE).
+Code and game assets are distributed under the [MIT License](LICENSE). The QR encoder has its own MIT notice. [Third-party notices](THIRD-PARTY-NOTICES.md)

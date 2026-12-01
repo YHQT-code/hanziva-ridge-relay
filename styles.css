@@ -170,7 +170,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .signal-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
 .button-share { color: #fffdf8; background: #34543b; }
 .button-share:hover { background: #24432d; }
-.signal .share-status:empty { display: none; }
+.signal .share-status:empty { margin: 0; }
 .board-panel .share-status { margin: .5rem 0 0; text-align: center; font-size: .82rem; color: var(--green); }
 .board-panel .share-status:empty { margin: 0; }
 .copy-fallback { display: grid; gap: .35rem; margin-top: .6rem; font-size: .78rem; }
