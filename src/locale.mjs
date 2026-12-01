@@ -39,6 +39,7 @@ export const chineseLabels = {
   archive: '近期谜题',
   archiveNote: '通关日期保存在当前浏览器。连胜按 UTC 日期计算，连续通关到今天或昨天才计入。',
   newPuzzle: '每天 UTC 零点更新每日题。',
+  weekly: '每周挑战',
   embed: '嵌入此谜题',
   source: '在 GitHub 查看源码',
   fullGame: '打开完整版',

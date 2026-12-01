@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play seven Ridge Relay logic puzzles from the same UTC week. Pick an open board, replay a past week, or send a week to a friend.">
+  <meta name="theme-color" content="#232d27">
+  <meta property="og:title" content="Ridge Relay · Weekly Challenge">
+  <meta property="og:description" content="Seven daily route puzzles. Share a week and play the same boards with a friend.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yhqt-code.github.io/hanziva-ridge-relay/weekly/">
+  <meta property="og:image" content="https://yhqt-code.github.io/hanziva-ridge-relay/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The six-column Ridge Relay board with numbered tiles per row and a signal tower.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yhqt-code.github.io/hanziva-ridge-relay/weekly/">
+  <link rel="icon" type="image/png" href="../assets/icon-192.png">
+  <title>Ridge Relay · Weekly Challenge</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./weekly.css">
+  <script type="module" src="./weekly.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-title" data-copy="skip">Skip to challenge</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../" id="home-link">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span data-copy="brand">RIDGE RELAY</span>
+      </a>
+      <nav class="modes" aria-label="Game and language" data-label="languageNav">
+        <a href="../" id="daily-link" data-copy="daily">Daily game</a>
+        <a href="?lang=zh" id="language-link" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1 id="main-title" tabindex="-1" data-copy="title">Weekly challenge</h1>
+        <p class="intro-copy" data-copy="intro">Play seven route puzzles from the same week. A new board opens each day at midnight UTC.</p>
+        <p class="week-translation" lang="zh-CN" id="chinese-intro">山脊接力每周挑战。七道路线谜题每天开放一题。</p>
+      </div>
+    </div>
+    <section class="panel week-panel" aria-labelledby="week-title" id="week-panel" hidden>
+      <p class="week-notice" id="notice" role="status" hidden></p>
+      <div class="week-heading">
+        <div>
+          <h2 id="week-title"></h2>
+          <p class="week-progress" id="week-progress" aria-live="polite"></p>
+        </div>
+        <nav class="week-nav" aria-label="Choose a week" data-label="weekNav">
+          <a class="button button-quiet" id="previous-week" data-copy="previous">Previous week</a>
+          <a class="button button-quiet" id="next-week" data-copy="next">Next week</a>
+        </nav>
+      </div>
+      <ol class="week-days" id="week-days" role="list"></ol>
+      <div class="week-actions">
+        <button class="button button-share" id="copy-week" type="button" data-copy="copy">Copy week link</button>
+        <a id="current-week" href="./" data-copy="current">This week</a>
+      </div>
+      <p class="share-status week-status" id="share-status" role="status"></p>
+      <label class="copy-fallback" id="share-fallback" hidden>
+        <span data-copy="manual">Select and copy the week link</span>
+        <textarea id="share-text" rows="2" readonly></textarea>
+      </label>
+    </section>
+    <noscript><p>Enable JavaScript to see the seven dated boards. <span lang="zh-CN">请启用 JavaScript 查看每周谜题。</span></p></noscript>
+  </main>
+  <footer class="shell footer weekly-footer">
+    <span>HANZIVA LABS</span>
+    <a href="https://github.com/YHQT-code/hanziva-ridge-relay" data-copy="source">Source on GitHub</a>
+  </footer>
+</body>
+</html>

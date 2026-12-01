@@ -357,6 +357,11 @@ function loadPuzzle(id, today, invalidDate, preserveProgress) {
   byId('home-link').href = urlFor(null).href;
   byId('daily-link').href = urlFor(null).href;
   byId('practice-link').href = urlFor('practice').href;
+  const weeklyLink = byId('weekly-link');
+  if (weeklyLink) {
+    const base = window.location.protocol === 'file:' ? publicPuzzle : window.location.href;
+    weeklyLink.href = urlFor(null, new URL('weekly/', base), language).href;
+  }
   const languageLink = byId('language-link');
   const target = language === 'zh' ? 'en' : 'zh';
   const pinnedDay = new URL(window.location.href).searchParams.has('day') ? id : null;

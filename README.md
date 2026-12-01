@@ -18,6 +18,10 @@ Completed days and the streak stay in the current browser. A daily solve adds th
 
 Ridge Relay runs in the browser and uses no game server or accounts. The release page provides a single HTML file that can be opened offline.
 
+## Play a weekly challenge
+
+The weekly page groups seven daily boards on a Monday-to-Sunday UTC schedule. A dated week link opens the same challenge for friends, in English or Simplified Chinese. Board completion is read from the current browser. [Open the weekly challenge](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/) · [每周挑战](https://yhqt-code.github.io/hanziva-ridge-relay/weekly/?lang=zh)
+
 ## Install the browser game
 
 Open the hosted game once while connected. In a browser that supports web app installation, choose **Install** or **Add to Home Screen** in the browser menu. After the browser has cached the game, it can open today’s board, an older date, or practice mode offline. The standalone HTML download can be opened offline on its first launch. [Open Ridge Relay](https://yhqt-code.github.io/hanziva-ridge-relay/)
